@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="desalination">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 47 — مختبر هندسة تحلية المياه والأغشية | Desalination &amp; Membrane Engineering Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2746%27 fill=%27%23ef4444%27/%3E%3Ccircle cx=%2736%27 cy=%2744%27 r=%278%27 fill=%27white%27/%3E%3Ccircle cx=%2764%27 cy=%2744%27 r=%278%27 fill=%27white%27/%3E%3C/svg%3E">
+<meta name="description" content="Interactive bilingual university lab: reverse-osmosis osmotic pressure, flux, area and specific energy with labelled van't Hoff approximation, concentration polarization film theory, membrane fouling resistances in series, NF/UF/MF Hagen-Poiseuille and empirical logistic rejection, electrodialysis current and limiting current, simplified MED, brine dilution mixing, strict flux/TMP CSV exponential fit. Educational simplified models, labelled; not plant design.">
+<style>
+:root{--bg:#050914;--bg2:#0a1122;--card:rgba(16,26,48,.78);--card2:rgba(20,34,62,.85);--line:rgba(125,211,252,.28);--txt:#eef6ff;--mut:#a9bedd;--em:#34d399;--ice:#7dd3fc;--vio:#a78bfa;--red:#ef4444;--amber:#fbbf24;--rad:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -10%,rgba(167,139,250,.22),transparent 60%),radial-gradient(900px 550px at 8% 0%,rgba(52,211,153,.16),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));color:var(--txt);line-height:1.65;overflow-x:hidden}
+#mzScroll{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--em),var(--ice),var(--vio));z-index:60}
+#mzGlow{position:fixed;left:0;top:0;transform:translate(-400px,-400px);width:340px;height:340px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(125,211,252,.16),transparent 65%);z-index:0}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 14px 90px}
+a{color:var(--ice)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(10,18,36,.72);backdrop-filter:blur(14px) saturate(1.4)}
+.brand{font-weight:800;letter-spacing:.04em;font-size:.92rem}
+.brand b{background:linear-gradient(90deg,var(--em),var(--ice),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{text-decoration:none;color:var(--txt);font-size:.82rem;padding:9px 12px;min-height:40px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:rgba(125,211,252,.07)}
+.nav a:hover{background:rgba(125,211,252,.18)}
+.btn{cursor:pointer;border:1px solid var(--line);color:#04121f;font-weight:800;padding:9px 16px;border-radius:12px;background:linear-gradient(120deg,var(--em),var(--ice),var(--vio),var(--em));background-size:220% 100%;animation:btnflow 5s linear infinite;position:relative;overflow:hidden;font-size:.95rem}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:rgba(125,211,252,.1);color:var(--txt);animation:none}
+@keyframes btnflow{to{background-position:220% 0}}
+.hero{margin-top:16px;border-radius:22px;padding:22px 18px 16px;position:relative;background:linear-gradient(var(--card2),var(--card2)) padding-box,conic-gradient(from var(--mz-ang,0deg),var(--em),var(--ice),var(--vio),var(--em)) border-box;border:2px solid transparent;backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+.hero{animation:spinborder 9s linear infinite}
+@keyframes spinborder{to{--mz-ang:360deg}}
+.labtag{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.08em;color:#04121f;background:linear-gradient(90deg,var(--em),var(--ice));padding:3px 12px;border-radius:999px}
+h1{margin:10px 0 4px;font-size:clamp(1.55rem,5.4vw,2.7rem);line-height:1.3;background:linear-gradient(100deg,var(--em),var(--ice),var(--vio),var(--em));background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleflow 7s linear infinite;filter:drop-shadow(0 0 14px rgba(125,211,252,.25))}
+@keyframes titleflow{to{background-position:240% 0}}
+.sub{color:var(--mut);margin:4px 0 10px;font-size:1rem}
+.credit{font-weight:800}
+.mz-scene{width:100%;height:300px;display:block;border-radius:16px;border:1px solid var(--line);background:radial-gradient(600px 300px at 50% 40%,rgba(52,211,153,.12),rgba(5,9,20,.65))}
+.heroacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+section.card{margin-top:18px;border:1px solid var(--line);border-radius:var(--rad);padding:18px;background:var(--card);backdrop-filter:blur(14px) saturate(1.35);box-shadow:0 12px 34px rgba(0,0,0,.38);position:relative;overflow:hidden}
+section.card::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--ice),var(--vio),var(--em));background-size:220% 100%;animation:titleflow 6s linear infinite}
+h2{margin:2px 0 8px;font-size:clamp(1.15rem,3.6vw,1.5rem);display:flex;align-items:center;gap:10px}
+.ic{display:inline-flex;width:38px;height:38px;flex:0 0 38px;align-items:center;justify-content:center;border-radius:12px;background:rgba(125,211,252,.13);border:1px solid var(--line);animation:floaty 3.2s ease-in-out infinite}
+.ic svg{width:22px;height:22px;stroke:var(--ice);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+.formula{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(5,10,22,.75);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.88rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#c9f7e3}
+.note{color:var(--mut);font-size:.92rem}
+.warn{border:1px solid rgba(251,191,36,.55);background:rgba(251,191,36,.09);border-radius:12px;padding:9px 12px;font-size:.92rem;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.field label{display:block;font-size:.88rem;color:var(--mut);margin-bottom:4px;font-weight:700}
+.field input,.field select,.field textarea{width:100%;padding:10px;border-radius:11px;border:1px solid var(--line);background:rgba(5,10,22,.8);color:var(--txt);font-size:1rem}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ice);outline:3px solid var(--amber);outline-offset:1px}
+#csvFile:focus-visible+label{outline:3px solid var(--amber);outline-offset:2px}
+.err,.ok{word-break:break-word}
+.kpis .kpi:nth-child(3n+2){animation-delay:.7s}.kpis .kpi:nth-child(3n){animation-delay:1.4s}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.out{border:1px solid var(--line);border-radius:13px;padding:10px 12px;background:rgba(10,20,40,.72)}
+.out .k{font-size:.82rem;color:var(--mut);font-weight:700}
+.out .v{font-size:1.14rem;font-weight:900;direction:ltr;text-align:start;word-break:break-word}
+.out .u{font-size:.8rem;color:var(--ice);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:linear-gradient(160deg,rgba(52,211,153,.13),rgba(20,34,62,.85) 55%,rgba(167,139,250,.14));animation:kpiPulse 4.5s ease-in-out infinite;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--ice),var(--vio));background-size:220% 100%;animation:titleflow 5s linear infinite}
+@keyframes kpiPulse{0%,100%{box-shadow:0 0 0 rgba(52,211,153,0)}50%{box-shadow:0 0 20px rgba(125,211,252,.35)}}
+.kpi .k{font-size:.78rem;color:var(--mut);font-weight:800;min-height:2.2em}
+.kpi .v{font-size:1.22rem;font-weight:900;direction:ltr;text-align:start;background:linear-gradient(90deg,#fff,var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent;word-break:break-word}
+.kpi .u{font-size:.76rem;color:var(--em);font-weight:800}
+canvas.chart{width:100%;height:260px;display:block;border:1px solid var(--line);border-radius:14px;background:rgba(5,10,22,.72);margin-top:12px}
+.log{max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:rgba(5,10,22,.7);font-size:.88rem}
+.log li{margin:3px 0;color:var(--mut)}
+.log b{color:var(--ice)}
+textarea.csv{min-height:130px;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:#fca5a5;font-weight:800;white-space:pre-wrap}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,68,68,.45)}
+.ok{color:var(--em);font-weight:800}
+footer{margin-top:22px;border:1px solid var(--line);border-radius:var(--rad);padding:18px;background:var(--card);text-align:center}
+footer .nums{direction:ltr;font-weight:900;font-size:1.05rem}
+footer a{text-decoration:none;font-weight:800}
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:66px;height:66px;border-radius:50%;border:3px solid rgba(255,255,255,.35);cursor:pointer;z-index:80;background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);box-shadow:0 10px 30px rgba(239,68,68,.55);animation:sabBob 3s ease-in-out infinite;padding:0}
+@keyframes sabBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#sabBtn .eye{position:absolute;top:24px;width:13px;height:16px;border-radius:50%;background:#fff;overflow:hidden}
+#sabBtn .eye::after{content:"";position:absolute;left:3.5px;top:5px;width:6px;height:6px;border-radius:50%;background:#111;transform:translate(var(--px,0px),var(--py,0px))}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:14px;width:min(400px,calc(100vw - 28px));max-height:min(640px,calc(100vh - 120px));z-index:81;border:1px solid var(--line);border-radius:18px;background:rgba(9,16,33,.97);backdrop-filter:blur(16px);box-shadow:0 24px 60px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden}
+#sabPanel.open{display:flex}
+#sabPanel header{padding:12px 14px;background:linear-gradient(90deg,rgba(239,68,68,.35),rgba(167,139,250,.3));display:flex;justify-content:space-between;align-items:center;font-weight:900}
+#sabMsgs{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:.94rem}
+.msg{padding:9px 12px;border-radius:14px;max-width:92%;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:rgba(125,211,252,.13);border:1px solid var(--line);align-self:flex-start}
+.msg.me{background:rgba(52,211,153,.18);border:1px solid rgba(52,211,153,.4);align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+.chip{min-height:40px;cursor:pointer;border:1px solid var(--line);background:rgba(125,211,252,.09);color:var(--txt);border-radius:999px;padding:5px 11px;font-size:.82rem}
+.chip:hover{background:rgba(125,211,252,.22)}
+#sabForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+#sabInput{flex:1;padding:10px;border-radius:11px;border:1px solid var(--line);background:rgba(5,10,22,.85);color:var(--txt);font-size:1rem;min-width:0}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.outs{grid-template-columns:1fr 1fr}.mz-scene{height:250px}canvas.chart{height:220px}}
+@media (max-width:430px){.grid,.outs{grid-template-columns:1fr}.kpi .v{font-size:1.05rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#mzGlow{display:none}}
+#nfClass{font-size:.98rem;line-height:1.4}
+.grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+@media (max-width:430px){.grid,.outs{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div id="mzScroll"></div><div id="mzGlow"></div>
+<div class="wrap">
+<div class="topbar">
+<div class="brand"><b>MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</b> · Developer: MURTAZA</div>
+<nav class="nav" aria-label="تنقّل المختبر"><a href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a><a href="#ro" data-ar="تناضح عكسي" data-en="RO">تناضح عكسي</a><a href="#cp" data-ar="استقطاب تركيز" data-en="Polarization">استقطاب تركيز</a><a href="#foul" data-ar="تلوث أغشية" data-en="Fouling">تلوث أغشية</a><a href="#nf" data-ar="NF/UF/MF" data-en="NF/UF/MF">NF/UF/MF</a><a href="#ed" data-ar="ED كهربائية" data-en="ED">ED كهربائية</a><a href="#med" data-ar="MED حرارية" data-en="MED">MED حرارية</a><a href="#brine" data-ar="محلول مركز" data-en="Brine">محلول مركز</a><a href="#csv" data-ar="بيانات CSV" data-en="CSV data">بيانات CSV</a><a href="#export" data-ar="تصدير" data-en="Export">تصدير</a></nav>
+<button class="btn ghost" id="langBtn" type="button">English</button>
+</div>
+<header class="hero">
+<span class="labtag">LAB 47 · DESALINATION &amp; MEMBRANES</span>
+<h1 data-ar="مختبر هندسة تحلية المياه والأغشية" data-en="Desalination &amp; Membrane Engineering Lab">مختبر هندسة تحلية المياه والأغشية</h1>
+<p class="sub" data-ar="مختبر جامعي تفاعلي: تناضح عكسي بضغط تناضحي وتدفق ومساحة وطاقة نوعية، استقطاب تركيز، تلوث أغشية وتنظيف، أغشية NF/UF/MF، تحلية كهربائية ED، تحلية حرارية MED مبسّطة، محلول ملحي مركز وتصريف، وملاءمة اضمحلال تدفق من CSV صارم — كلها محسوبة حياً من مدخلاتك." data-en="An interactive university lab: reverse osmosis with osmotic pressure, flux, area and specific energy, concentration polarization, membrane fouling and cleaning, NF/UF/MF membranes, electrodialysis ED, simplified MED, concentrated brine and discharge, and strict-CSV flux-decay fitting — all computed live from your inputs.">مختبر جامعي تفاعلي: تناضح عكسي بضغط تناضحي وتدفق ومساحة وطاقة نوعية، استقطاب تركيز، تلوث أغشية وتنظيف، أغشية NF/UF/MF، تحلية كهربائية ED، تحلية حرارية MED مبسّطة، محلول ملحي مركز وتصريف، وملاءمة اضمحلال تدفق من CSV صارم — كلها محسوبة حياً من مدخلاتك.</p>
+<p class="credit"><span data-ar="المطور مرتضى" data-en="المطور مرتضى">المطور مرتضى</span> / Developer Mortada · Developer: MURTAZA</p>
+<canvas class="mz-scene" id="heroScene" role="img" aria-label="مشهد متحرك لغشاء تحلية: قناة تغذية بأيونات ملح، غشاء، وماء منتج"></canvas>
+<div class="heroacts">
+<a class="btn" href="#dashboard" style="text-decoration:none" data-ar="افتح لوحة التحكم" data-en="Open the dashboard">افتح لوحة التحكم</a>
+<button class="btn ghost" id="heroSample" type="button" data-ar="جرّب عيّنة تدفق اصطناعية موسومة" data-en="Try the labelled synthetic flux sample">جرّب عيّنة تدفق اصطناعية موسومة</button>
+</div>
+<div class="warn" data-ar="⚠ نماذج تعليمية مبسّطة/تقريبية موسومة بحدود موثقة في كل قسم — ليست تصميم محطة تحلية ولا تقييم سلامة ولا مطابقة كود/تصريح ولا بديل مهندس مرخّص. TDS كمكافئ NaCl فقط." data-en="⚠ Educational simplified/approximate models, labelled with documented limits in every section — not desalination plant design, safety assessment, code/permit compliance, or a substitute for a licensed engineer. TDS as NaCl-equivalent only.">⚠ نماذج تعليمية مبسّطة/تقريبية موسومة بحدود موثقة في كل قسم — ليست تصميم محطة تحلية ولا تقييم سلامة ولا مطابقة كود/تصريح ولا بديل مهندس مرخّص. TDS كمكافئ NaCl فقط.</div>
+</header>
+<section class="card" id="dashboard">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span data-ar="لوحة التحكم الحية — 18 مؤشراً محسوباً" data-en="Live dashboard — 18 computed indicators">لوحة التحكم الحية — 18 مؤشراً محسوباً</span></h2>
+<p class="note" data-ar="كل مؤشر محسوب فعلياً من مدخلات الأقسام أدناه ويتحدث فوراً مع كل تغيير — لا أرقام زينة. المنحنى: تدفق ماء RO ‏Jw مقابل الاسترجاع R على النطاق 1–99% بمدخلاتك الحالية مع علامة عند استرجاعك الحالي (تُقيَّد عند حافة الرسم مع تنبيه إن كان خارج 1–99%)؛ ينقطع حيث NDP≤0." data-en="Every indicator is actually computed from the section inputs below and updates instantly with each change — no decorative numbers. Curve: RO water flux Jw vs recovery R over the 1–99% range at your current inputs, marked at your current recovery (clamped to the plot edge with a note if outside 1–99%); it breaks where NDP≤0.">كل مؤشر محسوب فعلياً من مدخلات الأقسام أدناه ويتحدث فوراً مع كل تغيير — لا أرقام زينة. المنحنى: تدفق ماء RO ‏Jw مقابل الاسترجاع R بمدخلاتك الحالية مع علامة عند استرجاعك الحالي؛ ينقطع حيث NDP≤0.</p>
+<div class="kpis"><div class="kpi"><div class="k" data-ar="ضغط تناضحي تغذية πf تقريبي" data-en="Feed osmotic pressure πf (approx.)">ضغط تناضحي تغذية πf تقريبي</div><div class="v" id="k1">—</div><div class="u">bar</div></div><div class="kpi"><div class="k" data-ar="صافي ضغط دافع NDP" data-en="Net driving pressure NDP">صافي ضغط دافع NDP</div><div class="v" id="k2">—</div><div class="u">bar</div></div><div class="kpi"><div class="k" data-ar="تدفق ماء RO ‏Jw" data-en="RO water flux Jw">تدفق ماء RO ‏Jw</div><div class="v" id="k3">—</div><div class="u">LMH</div></div><div class="kpi"><div class="k" data-ar="TDS منتج Cp تقريبي" data-en="Product TDS Cp (approx.)">TDS منتج Cp تقريبي</div><div class="v" id="k4">—</div><div class="u">mg/L</div></div><div class="kpi"><div class="k" data-ar="TDS محلول مركز Cb" data-en="Brine TDS Cb">TDS محلول مركز Cb</div><div class="v" id="k5">—</div><div class="u">mg/L</div></div><div class="kpi"><div class="k" data-ar="مساحة غشاء RO مطلوبة (تقريبي)" data-en="Required RO membrane area (approx.)">مساحة غشاء RO مطلوبة (تقريبي)</div><div class="v" id="k6">—</div><div class="u">m²</div></div><div class="kpi"><div class="k" data-ar="طاقة نوعية صافية SEC (تقريبي)" data-en="Net specific energy SEC (approx.)">طاقة نوعية صافية SEC (تقريبي)</div><div class="v" id="k7">—</div><div class="u">kWh/m³</div></div><div class="kpi"><div class="k" data-ar="حد ثرموديناميكي مثالي تقريبي" data-en="Ideal thermodynamic minimum (approx.)">حد ثرموديناميكي مثالي تقريبي</div><div class="v" id="k8">—</div><div class="u">kWh/m³</div></div><div class="kpi"><div class="k" data-ar="معامل استقطاب تركيز CP (تقريبي)" data-en="Concentration-polarization modulus CP (approx.)">معامل استقطاب تركيز CP (تقريبي)</div><div class="v" id="k9">—</div><div class="u">—</div></div><div class="kpi"><div class="k" data-ar="Cp ضمني من B والجدار" data-en="Implicit Cp from B and wall">Cp ضمني من B والجدار</div><div class="v" id="k10">—</div><div class="u">mg/L</div></div><div class="kpi"><div class="k" data-ar="تدفق مع تلوث J" data-en="Fouled flux J">تدفق مع تلوث J</div><div class="v" id="k11">—</div><div class="u">LMH</div></div><div class="kpi"><div class="k" data-ar="انخفاض تدفق التلوث" data-en="Fouling flux decline">انخفاض تدفق التلوث</div><div class="v" id="k12">—</div><div class="u">%</div></div><div class="kpi"><div class="k" data-ar="تدفق NF/UF/MF تقريبي" data-en="NF/UF/MF flux (approx.)">تدفق NF/UF/MF تقريبي</div><div class="v" id="k13">—</div><div class="u">LMH</div></div><div class="kpi"><div class="k" data-ar="رفض لوجستي تجريبي" data-en="Empirical logistic rejection">رفض لوجستي تجريبي</div><div class="v" id="k14">—</div><div class="u">%</div></div><div class="kpi"><div class="k" data-ar="تيار ED الكلي I (تقريبي)" data-en="ED stack current I (approx.)">تيار ED الكلي I (تقريبي)</div><div class="v" id="k15">—</div><div class="u">A</div></div><div class="kpi"><div class="k" data-ar="طاقة ED النوعية" data-en="ED specific energy">طاقة ED النوعية</div><div class="v" id="k16">—</div><div class="u">kWh/m³</div></div><div class="kpi"><div class="k" data-ar="بخار MED لكل م³ تقريبي" data-en="MED steam per m³ (approx.)">بخار MED لكل م³ تقريبي</div><div class="v" id="k17">—</div><div class="u">kg/m³</div></div><div class="kpi"><div class="k" data-ar="TDS بعد خلط التصريف (تقريبي)" data-en="TDS after discharge mixing (approx.)">TDS بعد خلط التصريف (تقريبي)</div><div class="v" id="k18">—</div><div class="u">mg/L</div></div></div>
+<canvas class="chart" id="dashChart" role="img" aria-label="رسم تدفق ماء RO مقابل الاسترجاع على نطاق 1–99%"></canvas>
+<div id="globalWarn" class="err" role="alert"></div>
+<h3 data-ar="سجل الأحداث" data-en="Event log">سجل الأحداث</h3>
+<ul class="log" id="eventLog" aria-live="polite"></ul>
+</section>
+<section class="card" id="ro">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M4 7c3 2 5 2 8 0M4 12c3 2 5 2 8 0M4 17c3 2 5 2 8 0M16 12h5M18 9l3 3-3 3"/></svg></span><span data-ar="١) تناضح عكسي RO — ضغط تناضحي وتدفق وطاقة" data-en="1) Reverse osmosis RO — osmotic pressure, flux and energy">١) تناضح عكسي RO — ضغط تناضحي وتدفق وطاقة</span></h2>
+<div class="formula">C = TDS/58.44 [mol/m³, NaCl-equiv.] · π ≈ 2φCRT/10⁵ [bar] (van&#x27;t Hoff, approx.) · Cp ≈ (1−rej)·Cf (observed-rejection approx.)
+Cb = (Cf − R·Cp)/(1−R) · Cfb = (Cb−Cf)/ln(Cb/Cf) · NDP = Pf − Pp − (πfb − πp) − ΔP/2 · Jw = A·NDP [LMH]
+Area = Qp·1000/Jw · P_pump = Pf·Qf/(36η) [kW] · P_ERD = η_ERD·(Pf−ΔP)·Qb/36 · SEC = (P_pump − P_ERD)/Qp
+SEC_min ≈ πf·(−log1p(−R)/R)/36 (ideal, approx.; R→0 limit = πf/36) · R_max,osm ≈ 1 − πf/(Pf − Pp − ΔP) (approx., Cp/CP neglected; undefined — when Pf−Pp−ΔP≤0)</div>
+<p class="note" data-ar="النموذج تعليمي مبسّط: TDS يعامل كمكافئ NaCl فقط، وضغط فان هوف التناضحي تقريبي موسوم (φ مدخل، افتراضي 0.93) ولا يمثل كيمياء ماء البحر الحقيقية (أيونات ثنائية، نشاط، pH، ترسيب قشري). Cp من رفض ملحوظ تقريب موسوم، وCb موازنة كتلة (دقيقة فقط ضمن هذا التقريب). لا توزيع تدفق على عناصر/مراحل، ولا تصحيح حرارة للنفاذية، ولا تلوث هنا (قسم ٣). ليس تصميم محطة ولا سلامة ولا مطابقة كود." data-en="Simplified educational model: TDS is treated as NaCl-equivalent only, and the van&#x27;t Hoff osmotic pressure is a labelled approximation (φ input, default 0.93), not real seawater chemistry (divalent ions, activity, pH, scaling). Cp from observed rejection is a labelled approximation; Cb is a mass balance (exact only within that approximation). No element/stage flux distribution, no temperature correction of permeability, no fouling here (section 3). Not plant design, safety, or code compliance.">النموذج تعليمي مبسّط: TDS يعامل كمكافئ NaCl فقط، وضغط فان هوف التناضحي تقريبي موسوم (φ مدخل، افتراضي 0.93) ولا يمثل كيمياء ماء البحر الحقيقية (أيونات ثنائية، نشاط، pH، ترسيب قشري). Cp من رفض ملحوظ تقريب موسوم، وCb موازنة كتلة (دقيقة فقط ضمن هذا التقريب). لا توزيع تدفق على عناصر/مراحل، ولا تصحيح حرارة للنفاذية، ولا تلوث هنا (قسم ٣). ليس تصميم محطة ولا سلامة ولا مطابقة كود.</p>
+<div class="grid"><div class="field"><label for="roCf" data-ar="TDS تغذية Cf (mg/L)" data-en="Feed TDS Cf (mg/L)">TDS تغذية Cf (mg/L)</label><input id="roCf" type="number" step="any" value="35000" inputmode="decimal"></div><div class="field"><label for="roR" data-ar="استرجاع R (%)" data-en="Recovery R (%)">استرجاع R (%)</label><input id="roR" type="number" step="any" value="45" inputmode="decimal"></div><div class="field"><label for="roPf" data-ar="ضغط تغذية Pf (bar)" data-en="Feed pressure Pf (bar)">ضغط تغذية Pf (bar)</label><input id="roPf" type="number" step="any" value="60" inputmode="decimal"></div><div class="field"><label for="roPp" data-ar="ضغط منتج Pp (bar)" data-en="Permeate pressure Pp (bar)">ضغط منتج Pp (bar)</label><input id="roPp" type="number" step="any" value="0" inputmode="decimal"></div><div class="field"><label for="roA" data-ar="نفاذية ماء A (LMH/bar)" data-en="Water permeability A (LMH/bar)">نفاذية ماء A (LMH/bar)</label><input id="roA" type="number" step="any" value="1.0" inputmode="decimal"></div><div class="field"><label for="roRej" data-ar="رفض ملح ملحوظ (%)" data-en="Observed salt rejection (%)">رفض ملح ملحوظ (%)</label><input id="roRej" type="number" step="any" value="99.5" inputmode="decimal"></div><div class="field"><label for="roDP" data-ar="فقد ضغط جانب تغذية ΔP (bar)" data-en="Feed-side pressure drop ΔP (bar)">فقد ضغط جانب تغذية ΔP (bar)</label><input id="roDP" type="number" step="any" value="2" inputmode="decimal"></div><div class="field"><label for="roEtaP" data-ar="كفاءة مضخة (%)" data-en="Pump efficiency (%)">كفاءة مضخة (%)</label><input id="roEtaP" type="number" step="any" value="85" inputmode="decimal"></div><div class="field"><label for="roEtaE" data-ar="كفاءة استرداد طاقة ERD (%)" data-en="Energy-recovery (ERD) efficiency (%)">كفاءة استرداد طاقة ERD (%)</label><input id="roEtaE" type="number" step="any" value="95" inputmode="decimal"></div><div class="field"><label for="roQp" data-ar="تدفق منتج Qp (m³/h)" data-en="Product flow Qp (m³/h)">تدفق منتج Qp (m³/h)</label><input id="roQp" type="number" step="any" value="100" inputmode="decimal"></div><div class="field"><label for="roT" data-ar="حرارة (°C)" data-en="Temperature (°C)">حرارة (°C)</label><input id="roT" type="number" step="any" value="25" inputmode="decimal"></div><div class="field"><label for="roPhi" data-ar="معامل تناضحي φ تقريبي" data-en="Osmotic coefficient φ (approx.)">معامل تناضحي φ تقريبي</label><input id="roPhi" type="number" step="any" value="0.93" inputmode="decimal"></div><div class="field"><label for="roElemArea" data-ar="مساحة عنصر واحد (m²)" data-en="Single element area (m²)">مساحة عنصر واحد (m²)</label><input id="roElemArea" type="number" step="any" value="37" inputmode="decimal"></div></div>
+<div class="outs"><div class="out"><div class="k" data-ar="π تغذية تقريبي" data-en="Feed π (approx.)">π تغذية تقريبي</div><div class="v" id="roPiF">—</div><div class="u">bar</div></div><div class="out"><div class="k" data-ar="Cp تقريبي (رفض ملحوظ)" data-en="Cp approx. (observed rejection)">Cp تقريبي (رفض ملحوظ)</div><div class="v" id="roCp">—</div><div class="u">mg/L</div></div><div class="out"><div class="k" data-ar="Cb محلول مركز (موازنة)" data-en="Cb brine (mass balance)">Cb محلول مركز (موازنة)</div><div class="v" id="roCb">—</div><div class="u">mg/L</div></div><div class="out"><div class="k" data-ar="Cfb متوسط لوغاريتمي" data-en="Cfb log-mean">Cfb متوسط لوغاريتمي</div><div class="v" id="roCfb">—</div><div class="u">mg/L</div></div><div class="out"><div class="k" data-ar="π عند Cfb تقريبي" data-en="π at Cfb (approx.)">π عند Cfb تقريبي</div><div class="v" id="roPiFb">—</div><div class="u">bar</div></div><div class="out"><div class="k" data-ar="NDP صافي ضغط دافع" data-en="NDP net driving pressure">NDP صافي ضغط دافع</div><div class="v" id="roNDP">—</div><div class="u">bar</div></div><div class="out"><div class="k" data-ar="Jw تدفق ماء" data-en="Jw water flux">Jw تدفق ماء</div><div class="v" id="roJw">—</div><div class="u">LMH</div></div><div class="out"><div class="k" data-ar="مساحة غشاء مطلوبة (تقريبي)" data-en="Required membrane area (approx.)">مساحة غشاء مطلوبة (تقريبي)</div><div class="v" id="roArea">—</div><div class="u">m²</div></div><div class="out"><div class="k" data-ar="عدد عناصر (تقريب لأعلى)" data-en="Elements (rounded up)">عدد عناصر (تقريب لأعلى)</div><div class="v" id="roElem">—</div><div class="u">—</div></div><div class="out"><div class="k" data-ar="Qf تدفق تغذية" data-en="Qf feed flow">Qf تدفق تغذية</div><div class="v" id="roQf">—</div><div class="u">m³/h</div></div><div class="out"><div class="k" data-ar="Qb تدفق مركز" data-en="Qb brine flow">Qb تدفق مركز</div><div class="v" id="roQb">—</div><div class="u">m³/h</div></div><div class="out"><div class="k" data-ar="قدرة مضخة" data-en="Pump power">قدرة مضخة</div><div class="v" id="roPump">—</div><div class="u">kW</div></div><div class="out"><div class="k" data-ar="قدرة مستردة ERD" data-en="Recovered ERD power">قدرة مستردة ERD</div><div class="v" id="roErd">—</div><div class="u">kW</div></div><div class="out"><div class="k" data-ar="SEC صافي (تقريبي)" data-en="Net SEC (approx.)">SEC صافي (تقريبي)</div><div class="v" id="roSec">—</div><div class="u">kWh/m³</div></div><div class="out"><div class="k" data-ar="حد ثرموديناميكي مثالي تقريبي" data-en="Ideal thermodynamic minimum (approx.)">حد ثرموديناميكي مثالي تقريبي</div><div class="v" id="roThermo">—</div><div class="u">kWh/m³</div></div><div class="out"><div class="k" data-ar="أقصى استرجاع تناضحي تقريبي" data-en="Max osmotic recovery (approx.)">أقصى استرجاع تناضحي تقريبي</div><div class="v" id="roRmax">—</div><div class="u">%</div></div></div>
+<div id="roWarn" class="warn" role="status" style="display:none"></div>
+</section>
+<section class="card" id="cp">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V6M8 20V4M12 20v-9M16 20V8M20 20V5M2 20h20"/></svg></span><span data-ar="٢) استقطاب التركيز — نظرية الغشاء الرقيق (film theory)" data-en="2) Concentration polarization — film theory">٢) استقطاب التركيز — نظرية الغشاء الرقيق (film theory)</span></h2>
+<div class="formula">Film theory (coupled): (Cw − Cp)/(Cfb − Cp) = exp(Jw/k) ≡ CP · Cp = B·Cw/(Jw + B)  [Jw,k,B in LMH; C in mg/L]
+α = B/(Jw+B) · Cw = CP·Cfb/(1 + α(CP−1)) · Cp = α·Cw · R_intrinsic = 1 − Cp/Cw · R_observed,fb = 1 − Cp/Cfb
+(Jw and Cfb taken live from section 1; k and B are user inputs; CP undefined — if exp(Jw/k) overflows)</div>
+<p class="note" data-ar="يستخدم Jw وCfb الحيين من قسم ١. نموذج غشاء رقيق أحادي البعد تقريبي: k ثابت مدخل لا يحسب من هيدروديناميكا قناة/فاصل، ولا ترسيب قشري ولا تلوث. Cp الضمني من نفاذية ملح B يختلف منهجياً عن Cp قسم ١ (رفض ملحوظ) — قارنهما كتقديرين تعليميين لا كقياس." data-en="Uses live Jw and Cfb from section 1. One-dimensional film model approximation: k is a constant input, not computed from channel/spacer hydrodynamics; no scaling or fouling. The implicit Cp from salt permeability B differs methodologically from section 1 Cp (observed rejection) — compare them as educational estimates, not measurements.">يستخدم Jw وCfb الحيين من قسم ١. نموذج غشاء رقيق أحادي البعد تقريبي: k ثابت مدخل لا يحسب من هيدروديناميكا قناة/فاصل، ولا ترسيب قشري ولا تلوث. Cp الضمني من نفاذية ملح B يختلف منهجياً عن Cp قسم ١ (رفض ملحوظ) — قارنهما كتقديرين تعليميين لا كقياس.</p>
+<div class="grid"><div class="field"><label for="cpK" data-ar="معامل انتقال كتلة k (LMH)" data-en="Mass-transfer coefficient k (LMH)">معامل انتقال كتلة k (LMH)</label><input id="cpK" type="number" step="any" value="90" inputmode="decimal"></div><div class="field"><label for="cpB" data-ar="نفاذية ملح B (LMH)" data-en="Salt permeability B (LMH)">نفاذية ملح B (LMH)</label><input id="cpB" type="number" step="any" value="0.05" inputmode="decimal"></div></div>
+<div class="outs"><div class="out"><div class="k" data-ar="Jw المستخدم (من قسم ١)" data-en="Jw used (from section 1)">Jw المستخدم (من قسم ١)</div><div class="v" id="cpJw">—</div><div class="u">LMH</div></div><div class="out"><div class="k" data-ar="Cfb المستخدم (من قسم ١)" data-en="Cfb used (from section 1)">Cfb المستخدم (من قسم ١)</div><div class="v" id="cpCfb">—</div><div class="u">mg/L</div></div><div class="out"><div class="k" data-ar="معامل CP تقريبي = exp(Jw/k)" data-en="CP modulus (approx.) = exp(Jw/k)">معامل CP تقريبي = exp(Jw/k)</div><div class="v" id="cpMod">—</div><div class="u">—</div></div><div class="out"><div class="k" data-ar="تركيز جدار Cw" data-en="Wall concentration Cw">تركيز جدار Cw</div><div class="v" id="cpCw">—</div><div class="u">mg/L</div></div><div class="out"><div class="k" data-ar="Cp ضمني مقترن (تقريبي)" data-en="Coupled implicit Cp (approx.)">Cp ضمني مقترن (تقريبي)</div><div class="v" id="cpCp">—</div><div class="u">mg/L</div></div><div class="out"><div class="k" data-ar="رفض ذاتي 1−Cp/Cw" data-en="Intrinsic rejection 1−Cp/Cw">رفض ذاتي 1−Cp/Cw</div><div class="v" id="cpRejIntr">—</div><div class="u">%</div></div><div class="out"><div class="k" data-ar="رفض ملحوظ مقابل Cfb" data-en="Observed rejection vs Cfb">رفض ملحوظ مقابل Cfb</div><div class="v" id="cpRejObs">—</div><div class="u">%</div></div></div>
+<div id="cpWarn" class="warn" role="status" style="display:none"></div>
+</section>
+<section class="card" id="foul">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14M5 9h14M5 14h14M5 19h14M8 4v15M16 4v15"/></svg></span><span data-ar="٣) تلوث الأغشية — مقاومات متسلسلة وتنظيف" data-en="3) Membrane fouling — resistances in series and cleaning">٣) تلوث الأغشية — مقاومات متسلسلة وتنظيف</span></h2>
+<div class="formula">J[LMH] = NDP[bar]·10⁵ / ( μ[mPa·s]·10⁻³ · (Rm+Rf)[×10¹⁴/m]·10¹⁴ ) · 3.6×10⁶ · decline = 1 − J/J_clean
+NDP_req[bar] = (J_target[LMH]/3.6×10⁶) · μ[mPa·s]·10⁻³ · (Rm+Rf)[×10¹⁴/m]·10¹⁴ / 10⁵
+Feed pressure (hydraulic, approx.) ≈ NDP_req + Pp + (πfb − πp) + ΔP/2 [bar, Pp and π from section 1]
+Rf,after = Rf·(1 − cleaning eff.) · days to NDP_req limit (same NDP basis): Rf,max[×10¹⁴/m] = NDP_lim[bar]·10⁵/(μ[mPa·s]·10⁻³·(J_target[LMH]/3.6×10⁶))/10¹⁴ − Rm[×10¹⁴/m], t = (Rf,max − Rf)[×10¹⁴/m] / (growth[×10¹²/m/day]·10⁻²) (linear growth, labelled)</div>
+<p class="note" data-ar="يستخدم NDP الحي من قسم ١. مقاومة تلوث واحدة مجمعة Rf بلا آلية (كعكة/انسداد مسام/امتزاز) ولا انضغاط ولا كيمياء تنظيف؛ نمو Rf الخطي مع الزمن افتراض موسوم للتوضيح فقط. استرجاع التنظيف نسبة من التدفق المفقود المستعاد ضمن النموذج، لا ضمان أداء حقيقي." data-en="Uses live NDP from section 1. A single lumped fouling resistance Rf with no mechanism (cake/pore blocking/adsorption), no compaction, no cleaning chemistry; linear Rf growth in time is a labelled assumption for illustration only. Cleaning recovery is the fraction of lost flux regained within the model, not a real performance guarantee.">يستخدم NDP الحي من قسم ١. مقاومة تلوث واحدة مجمعة Rf بلا آلية (كعكة/انسداد مسام/امتزاز) ولا انضغاط ولا كيمياء تنظيف؛ نمو Rf الخطي مع الزمن افتراض موسوم للتوضيح فقط. استرجاع التنظيف نسبة من التدفق المفقود المستعاد ضمن النموذج، لا ضمان أداء حقيقي.</p>
+<div class="grid"><div class="field"><label for="foRm" data-ar="مقاومة غشاء نظيف Rm (×10¹⁴ /m)" data-en="Clean membrane resistance Rm (×10¹⁴ /m)">مقاومة غشاء نظيف Rm (×10¹⁴ /m)</label><input id="foRm" type="number" step="any" value="3" inputmode="decimal"></div><div class="field"><label for="foRf" data-ar="مقاومة تلوث Rf (×10¹⁴ /m)" data-en="Fouling resistance Rf (×10¹⁴ /m)">مقاومة تلوث Rf (×10¹⁴ /m)</label><input id="foRf" type="number" step="any" value="1" inputmode="decimal"></div><div class="field"><label for="foMu" data-ar="لزوجة μ (mPa·s)" data-en="Viscosity μ (mPa·s)">لزوجة μ (mPa·s)</label><input id="foMu" type="number" step="any" value="0.89" inputmode="decimal"></div><div class="field"><label for="foJt" data-ar="تدفق هدف J (LMH)" data-en="Target flux J (LMH)">تدفق هدف J (LMH)</label><input id="foJt" type="number" step="any" value="20" inputmode="decimal"></div><div class="field"><label for="foClean" data-ar="كفاءة إزالة Rf بالتنظيف (%)" data-en="Cleaning Rf-removal efficiency (%)">كفاءة إزالة Rf بالتنظيف (%)</label><input id="foClean" type="number" step="any" value="80" inputmode="decimal"></div><div class="field"><label for="foGrowth" data-ar="نمو Rf خطي موسوم (×10¹² /m/day)" data-en="Linear Rf growth, labelled (×10¹² /m/day)">نمو Rf خطي موسوم (×10¹² /m/day)</label><input id="foGrowth" type="number" step="any" value="2" inputmode="decimal"></div><div class="field"><label for="foTmpLim" data-ar="حد NDP اللازم (bar)" data-en="Required-NDP limit (bar)">حد NDP اللازم (bar)</label><input id="foTmpLim" type="number" step="any" value="25" inputmode="decimal"></div></div>
+<div class="outs"><div class="out"><div class="k" data-ar="J مع التلوث عند NDP" data-en="Fouled J at NDP">J مع التلوث عند NDP</div><div class="v" id="foJ">—</div><div class="u">LMH</div></div><div class="out"><div class="k" data-ar="J نظيف عند NDP" data-en="Clean J at NDP">J نظيف عند NDP</div><div class="v" id="foJclean">—</div><div class="u">LMH</div></div><div class="out"><div class="k" data-ar="انخفاض تدفق" data-en="Flux decline">انخفاض تدفق</div><div class="v" id="foDecline">—</div><div class="u">%</div></div><div class="out"><div class="k" data-ar="NDP لازم لثبات J الهدف (تقريبي)" data-en="NDP required for target J (approx.)">NDP لازم لثبات J الهدف (تقريبي)</div><div class="v" id="foTmp">—</div><div class="u">bar</div></div><div class="out"><div class="k" data-ar="ضغط تغذية هيدروليكي تقريبي" data-en="Approx. hydraulic feed pressure">ضغط تغذية هيدروليكي تقريبي</div><div class="v" id="foFeedP">—</div><div class="u">bar</div></div><div class="out"><div class="k" data-ar="J بعد تنظيف عند NDP" data-en="J after cleaning at NDP">J بعد تنظيف عند NDP</div><div class="v" id="foJafter">—</div><div class="u">LMH</div></div><div class="out"><div class="k" data-ar="استرجاع تدفق مفقود بالتنظيف" data-en="Lost-flux recovery by cleaning">استرجاع تدفق مفقود بالتنظيف</div><div class="v" id="foRecovery">—</div><div class="u">%</div></div><div class="out"><div class="k" data-ar="زمن حتى حد NDP اللازم (نمو خطي موسوم)" data-en="Time to required-NDP limit (labelled linear growth)">زمن حتى حد NDP اللازم (نمو خطي موسوم)</div><div class="v" id="foDays">—</div><div class="u">day</div></div></div>
+<div id="foWarn" class="warn" role="status" style="display:none"></div>
+</section>
+<section class="card" id="nf">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="3.4"/></svg></span><span data-ar="٤) أغشية NF/UF/MF — مسام أسطوانية ورفض لوجستي تجريبي" data-en="4) NF/UF/MF membranes — cylindrical pores and empirical logistic rejection">٤) أغشية NF/UF/MF — مسام أسطوانية ورفض لوجستي تجريبي</span></h2>
+<div class="formula">Permeability[LMH/bar] = ε·(r[nm]·10⁻⁹)²·10⁵ / (8·μ[mPa·s]·10⁻³·τ·δ[µm]·10⁻⁶) · 3.6×10⁶ (Hagen–Poiseuille, cylindrical pores, labelled; ε as fraction)
+J[LMH] = permeability · ΔP[bar]  (permeability computed directly, so it stays defined at ΔP=0 where J=0)
+R ≈ 1/(1 + (1/9)·(MWCO[Da]/MW[Da])^s) (empirical logistic, labelled; =90% at MW=MWCO by construction)</div>
+<p class="note" data-ar="هاغن–بوازوي بمسام أسطوانية مستقيمة ومسامية/التواء ثابتين تقريب موسوم؛ الأغشية الحقيقية توزيع مسام وشحنة سطح وامتزاز واستقطاب. الرفض اللوجستي منحنى تجريبي بحدة s مدخلة، لا نموذج نقل مسام/شحنة (DSPM) ولا قياس MWCO. تصنيف العملية من قطر المسام تقريبي تعليمي." data-en="Hagen–Poiseuille with straight cylindrical pores and constant porosity/tortuosity is a labelled approximation; real membranes have pore-size distributions, surface charge, adsorption and polarization. The logistic rejection is an empirical curve with input steepness s, not a pore/charge transport model (DSPM) or a measured MWCO. Process classification by pore diameter is an approximate teaching guide.">هاغن–بوازوي بمسام أسطوانية مستقيمة ومسامية/التواء ثابتين تقريب موسوم؛ الأغشية الحقيقية توزيع مسام وشحنة سطح وامتزاز واستقطاب. الرفض اللوجستي منحنى تجريبي بحدة s مدخلة، لا نموذج نقل مسام/شحنة (DSPM) ولا قياس MWCO. تصنيف العملية من قطر المسام تقريبي تعليمي.</p>
+<div class="grid"><div class="field"><label for="nfR" data-ar="نصف قطر مسام r (nm)" data-en="Pore radius r (nm)">نصف قطر مسام r (nm)</label><input id="nfR" type="number" step="any" value="1" inputmode="decimal"></div><div class="field"><label for="nfPor" data-ar="مسامية ε (%)" data-en="Porosity ε (%)">مسامية ε (%)</label><input id="nfPor" type="number" step="any" value="30" inputmode="decimal"></div><div class="field"><label for="nfThick" data-ar="سماكة طبقة فعالة δ (µm)" data-en="Active-layer thickness δ (µm)">سماكة طبقة فعالة δ (µm)</label><input id="nfThick" type="number" step="any" value="0.2" inputmode="decimal"></div><div class="field"><label for="nfTau" data-ar="التواء τ" data-en="Tortuosity τ">التواء τ</label><input id="nfTau" type="number" step="any" value="2" inputmode="decimal"></div><div class="field"><label for="nfDP" data-ar="فرق ضغط ΔP (bar)" data-en="Pressure difference ΔP (bar)">فرق ضغط ΔP (bar)</label><input id="nfDP" type="number" step="any" value="5" inputmode="decimal"></div><div class="field"><label for="nfMu" data-ar="لزوجة μ (mPa·s)" data-en="Viscosity μ (mPa·s)">لزوجة μ (mPa·s)</label><input id="nfMu" type="number" step="any" value="0.89" inputmode="decimal"></div><div class="field"><label for="nfMW" data-ar="وزن جزيئي مذاب MW (Da)" data-en="Solute molecular weight MW (Da)">وزن جزيئي مذاب MW (Da)</label><input id="nfMW" type="number" step="any" value="500" inputmode="decimal"></div><div class="field"><label for="nfMWCO" data-ar="MWCO (Da)" data-en="MWCO (Da)">MWCO (Da)</label><input id="nfMWCO" type="number" step="any" value="300" inputmode="decimal"></div><div class="field"><label for="nfSteep" data-ar="حدة لوجستية s" data-en="Logistic steepness s">حدة لوجستية s</label><input id="nfSteep" type="number" step="any" value="2" inputmode="decimal"></div></div>
+<div class="outs"><div class="out"><div class="k" data-ar="J تدفق تقريبي" data-en="J flux (approx.)">J تدفق تقريبي</div><div class="v" id="nfJ">—</div><div class="u">LMH</div></div><div class="out"><div class="k" data-ar="نفاذية J/ΔP" data-en="Permeability J/ΔP">نفاذية J/ΔP</div><div class="v" id="nfPerm">—</div><div class="u">LMH/bar</div></div><div class="out"><div class="k" data-ar="رفض لوجستي تجريبي" data-en="Empirical logistic rejection">رفض لوجستي تجريبي</div><div class="v" id="nfRej">—</div><div class="u">%</div></div><div class="out"><div class="k" data-ar="قطر مسام 2r" data-en="Pore diameter 2r">قطر مسام 2r</div><div class="v" id="nfDiam">—</div><div class="u">nm</div></div><div class="out"><div class="k" data-ar="تصنيف عملية تقريبي من القطر" data-en="Approx. process class by diameter">تصنيف عملية تقريبي من القطر</div><div class="v" id="nfClass">—</div><div class="u">—</div></div></div>
+<div id="nfWarn" class="warn" role="status" style="display:none"></div>
+</section>
+<section class="card" id="ed">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span><span data-ar="٥) تحلية كهربائية ED — تيار وطاقة وتيار حدّي تقريبي" data-en="5) Electrodialysis ED — current, energy and approximate limiting current">٥) تحلية كهربائية ED — تيار وطاقة وتيار حدّي تقريبي</span></h2>
+<div class="formula">ṅ_salt[mol/s] = Q[m³/h]·ΔTDS[mg/L]/(58.44·3600) [NaCl-equiv.] · I[A] = zF·ṅ/(N·ξ), z=1, ξ as fraction · P[kW] = N·V_pair[V]·I[A]/1000 · SEC = P/Q
+i_lim[A/m²] ≈ F·D[×10⁻⁹ m²/s]·10⁻⁹·C[mol/m³] / (δ[µm]·10⁻⁶·(t_m − t_s)) (approx., labelled) · i = I/A_cell[m²]
+Shown for mean diluate C AND for outlet (product) C — warnings use the conservative outlet limit</div>
+<p class="note" data-ar="مكافئ NaCl فقط وأزواج خلايا متماثلة وكفاءة تيار ثابتة مدخلة؛ لا نقل ماء/أيونات مشاركة ولا استقطاب مفصل ولا ترسيب. التيار الحدي تقريب موسوم بطبقة حدودية δ وتركيز متوسط مخفف — التشغيل قرب/فوق الحد الحقيقي يسبب انقسام ماء وتغير pH. ليس تصميم مكدس ED." data-en="NaCl-equivalent only, identical cell pairs, constant input current efficiency; no water/co-ion transport, detailed polarization, or scaling. Limiting current is a labelled approximation with boundary-layer δ and mean diluate concentration — operating near/above the true limit causes water splitting and pH shifts. Not an ED stack design.">مكافئ NaCl فقط وأزواج خلايا متماثلة وكفاءة تيار ثابتة مدخلة؛ لا نقل ماء/أيونات مشاركة ولا استقطاب مفصل ولا ترسيب. التيار الحدي تقريب موسوم بطبقة حدودية δ وتركيز متوسط مخفف — التشغيل قرب/فوق الحد الحقيقي يسبب انقسام ماء وتغير pH. ليس تصميم مكدس ED.</p>
+<div class="grid"><div class="field"><label for="edQ" data-ar="تدفق منتج Q (m³/h)" data-en="Product flow Q (m³/h)">تدفق منتج Q (m³/h)</label><input id="edQ" type="number" step="any" value="10" inputmode="decimal"></div><div class="field"><label for="edFeed" data-ar="TDS تغذية (mg/L)" data-en="Feed TDS (mg/L)">TDS تغذية (mg/L)</label><input id="edFeed" type="number" step="any" value="3000" inputmode="decimal"></div><div class="field"><label for="edProd" data-ar="TDS منتج (mg/L)" data-en="Product TDS (mg/L)">TDS منتج (mg/L)</label><input id="edProd" type="number" step="any" value="500" inputmode="decimal"></div><div class="field"><label for="edPairs" data-ar="عدد أزواج خلايا N" data-en="Cell pairs N">عدد أزواج خلايا N</label><input id="edPairs" type="number" step="any" value="200" inputmode="decimal"></div><div class="field"><label for="edXi" data-ar="كفاءة تيار ξ (%)" data-en="Current efficiency ξ (%)">كفاءة تيار ξ (%)</label><input id="edXi" type="number" step="any" value="90" inputmode="decimal"></div><div class="field"><label for="edVpair" data-ar="جهد لكل زوج (V)" data-en="Voltage per pair (V)">جهد لكل زوج (V)</label><input id="edVpair" type="number" step="any" value="0.8" inputmode="decimal"></div><div class="field"><label for="edArea" data-ar="مساحة خلية فعالة (m²)" data-en="Active cell area (m²)">مساحة خلية فعالة (m²)</label><input id="edArea" type="number" step="any" value="1" inputmode="decimal"></div><div class="field"><label for="edD" data-ar="انتشارية ملح D (×10⁻⁹ m²/s)" data-en="Salt diffusivity D (×10⁻⁹ m²/s)">انتشارية ملح D (×10⁻⁹ m²/s)</label><input id="edD" type="number" step="any" value="1.6" inputmode="decimal"></div><div class="field"><label for="edDelta" data-ar="سماكة طبقة حدودية δ (µm)" data-en="Boundary-layer thickness δ (µm)">سماكة طبقة حدودية δ (µm)</label><input id="edDelta" type="number" step="any" value="100" inputmode="decimal"></div><div class="field"><label for="edTm" data-ar="عدد نقل غشاء t_m" data-en="Membrane transport number t_m">عدد نقل غشاء t_m</label><input id="edTm" type="number" step="any" value="0.95" inputmode="decimal"></div><div class="field"><label for="edTs" data-ar="عدد نقل محلول t_s" data-en="Solution transport number t_s">عدد نقل محلول t_s</label><input id="edTs" type="number" step="any" value="0.45" inputmode="decimal"></div></div>
+<div class="outs"><div class="out"><div class="k" data-ar="ملح مزال" data-en="Salt removed">ملح مزال</div><div class="v" id="edSalt">—</div><div class="u">kg/h</div></div><div class="out"><div class="k" data-ar="تيار I (تقريبي)" data-en="Current I (approx.)">تيار I (تقريبي)</div><div class="v" id="edI">—</div><div class="u">A</div></div><div class="out"><div class="k" data-ar="جهد مكدس N·V_pair" data-en="Stack voltage N·V_pair">جهد مكدس N·V_pair</div><div class="v" id="edVstack">—</div><div class="u">V</div></div><div class="out"><div class="k" data-ar="قدرة كهربائية" data-en="Electric power">قدرة كهربائية</div><div class="v" id="edP">—</div><div class="u">kW</div></div><div class="out"><div class="k" data-ar="SEC كهربائي (تقريبي)" data-en="Electric SEC (approx.)">SEC كهربائي (تقريبي)</div><div class="v" id="edSec">—</div><div class="u">kWh/m³</div></div><div class="out"><div class="k" data-ar="كثافة تيار i" data-en="Current density i">كثافة تيار i</div><div class="v" id="edIdens">—</div><div class="u">A/m²</div></div><div class="out"><div class="k" data-ar="تيار حدّي تقريبي i_lim (متوسط مخفف)" data-en="Approx. limiting current i_lim (mean diluate)">تيار حدّي تقريبي i_lim (متوسط مخفف)</div><div class="v" id="edIlim">—</div><div class="u">A/m²</div></div><div class="out"><div class="k" data-ar="نسبة i/i_lim (متوسط)" data-en="Ratio i/i_lim (mean)">نسبة i/i_lim (متوسط)</div><div class="v" id="edRatio">—</div><div class="u">%</div></div></div>
+<div class="outs"><div class="out"><div class="k" data-ar="تيار حدّي عند المخرج i_lim,out تقريبي" data-en="Outlet limiting current i_lim,out (approx.)">تيار حدّي عند المخرج i_lim,out تقريبي</div><div class="v" id="edIlimOut">—</div><div class="u">A/m²</div></div><div class="out"><div class="k" data-ar="نسبة i/i_lim,out (المحافظة)" data-en="Ratio i/i_lim,out (conservative)">نسبة i/i_lim,out (المحافظة)</div><div class="v" id="edRatioOut">—</div><div class="u">%</div></div></div>
+<div id="edWarn" class="warn" role="status" style="display:none"></div>
+</section>
+<section class="card" id="med">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10M12 20V6M18 20V12M4 10c2-2 4-2 6 0M10 6c2-2 4-2 6 0"/></svg></span><span data-ar="٦) تحلية حرارية MED مبسّطة موسومة — GOR وبخار ومساحة تقريبية" data-en="6) Simplified MED thermal desalination, labelled — GOR, steam and approximate area">٦) تحلية حرارية MED مبسّطة موسومة — GOR وبخار ومساحة تقريبية</span></h2>
+<div class="formula">steam ≈ 1000/GOR [kg/m³] · thermal ≈ steam·λ/3600 [kWh_th/m³] · ΔT/stage ≈ (T_top − T_last)/N_stages
+Area_total ≈ N_stages·Q̇/(U·ΔT_stage) (very approximate, labelled)</div>
+<p class="note" data-ar="تقدير مرتبة مقدار فقط: GOR مدخل لا يحسب من توازنات مراحل، ولا فقد حرارة ولا غازات غير قابلة تكثيف ولا ترسيب/تآكل ولا مضخات. المساحة تقريبية جداً بافتراض نفس الحمل الحراري لكل مرحلة. ليست تصميم MSF/MED ولا تقييم سلامة غلاية/بخار." data-en="Order-of-magnitude estimate only: GOR is an input, not computed from stage balances; no heat losses, non-condensables, scaling/corrosion, or pumps. Area is very approximate assuming the same heat duty per stage. Not MSF/MED design and not a boiler/steam safety assessment.">تقدير مرتبة مقدار فقط: GOR مدخل لا يحسب من توازنات مراحل، ولا فقد حرارة ولا غازات غير قابلة تكثيف ولا ترسيب/تآكل ولا مضخات. المساحة تقريبية جداً بافتراض نفس الحمل الحراري لكل مرحلة. ليست تصميم MSF/MED ولا تقييم سلامة غلاية/بخار.</p>
+<div class="grid"><div class="field"><label for="medQ" data-ar="تدفق منتج (m³/h)" data-en="Product flow (m³/h)">تدفق منتج (m³/h)</label><input id="medQ" type="number" step="any" value="100" inputmode="decimal"></div><div class="field"><label for="medGor" data-ar="نسبة كسب مخرجات GOR" data-en="Gained output ratio GOR">نسبة كسب مخرجات GOR</label><input id="medGor" type="number" step="any" value="10" inputmode="decimal"></div><div class="field"><label for="medStages" data-ar="عدد مراحل" data-en="Number of stages">عدد مراحل</label><input id="medStages" type="number" step="any" value="12" inputmode="decimal"></div><div class="field"><label for="medTtop" data-ar="حرارة محلول ملحي عليا (°C)" data-en="Top brine temperature (°C)">حرارة محلول ملحي عليا (°C)</label><input id="medTtop" type="number" step="any" value="70" inputmode="decimal"></div><div class="field"><label for="medTlast" data-ar="حرارة مرحلة أخيرة (°C)" data-en="Last-stage temperature (°C)">حرارة مرحلة أخيرة (°C)</label><input id="medTlast" type="number" step="any" value="40" inputmode="decimal"></div><div class="field"><label for="medU" data-ar="معامل انتقال حرارة كلي U (kW/m²K)" data-en="Overall heat-transfer coeff. U (kW/m²K)">معامل انتقال حرارة كلي U (kW/m²K)</label><input id="medU" type="number" step="any" value="2.5" inputmode="decimal"></div><div class="field"><label for="medLambda" data-ar="حرارة كامنة λ (kJ/kg)" data-en="Latent heat λ (kJ/kg)">حرارة كامنة λ (kJ/kg)</label><input id="medLambda" type="number" step="any" value="2330" inputmode="decimal"></div></div>
+<div class="outs"><div class="out"><div class="k" data-ar="بخار لكل م³ تقريبي" data-en="Steam per m³ (approx.)">بخار لكل م³ تقريبي</div><div class="v" id="medSteam">—</div><div class="u">kg/m³</div></div><div class="out"><div class="k" data-ar="طاقة حرارية نوعية" data-en="Specific thermal energy">طاقة حرارية نوعية</div><div class="v" id="medTherm">—</div><div class="u">kWh_th/m³</div></div><div class="out"><div class="k" data-ar="استهلاك بخار" data-en="Steam consumption">استهلاك بخار</div><div class="v" id="medSteamTh">—</div><div class="u">t/h</div></div><div class="out"><div class="k" data-ar="حمل حراري تقريبي" data-en="Approx. heat duty">حمل حراري تقريبي</div><div class="v" id="medDuty">—</div><div class="u">MW</div></div><div class="out"><div class="k" data-ar="ΔT لكل مرحلة تقريبي" data-en="Approx. ΔT per stage">ΔT لكل مرحلة تقريبي</div><div class="v" id="medDT">—</div><div class="u">K</div></div><div class="out"><div class="k" data-ar="مساحة تبادل كلية تقريبية جداً" data-en="Very approximate total heat-transfer area">مساحة تبادل كلية تقريبية جداً</div><div class="v" id="medArea">—</div><div class="u">m²</div></div><div class="out"><div class="k" data-ar="مساحة نوعية" data-en="Specific area">مساحة نوعية</div><div class="v" id="medSpecArea">—</div><div class="u">m²/(m³/day)</div></div></div>
+<div id="medWarn" class="warn" role="status" style="display:none"></div>
+</section>
+<section class="card" id="brine">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8c3-2.4 6-2.4 9 0s6 2.4 9 0M3 14c3-2.4 6-2.4 9 0s6 2.4 9 0M3 20c3-2.4 6-2.4 9 0s6 2.4 9 0"/></svg></span><span data-ar="٧) محلول ملحي مركز وتصريف — خلط تخفيف وموازنة ملح" data-en="7) Concentrated brine and discharge — dilution mixing and salt balance">٧) محلول ملحي مركز وتصريف — خلط تخفيف وموازنة ملح</span></h2>
+<div class="formula">CF = Cb/Cf · C_mix = (Qb·Cb + Q_sea·C_sea)/(Qb + Q_sea) (mixing balance, exact only within section-1 approximations) · salt out = Qb·Cb·24/10⁶ [t/day]
+(Qb and Cb taken live from section 1)</div>
+<p class="note" data-ar="يستخدم Qb وCb الحيين من قسم ١. خلط كامل فوري بموازنة كتلة (دقيقة فقط ضمن تقريبات قسم ١)؛ لا نموذج انتشار/عمود تصريف ولا تيارات ولا أثر بيئي ولا حدود تصريف تنظيمية. لا يثبت مطابقة بيئية أو تصريح تصريف." data-en="Uses live Qb and Cb from section 1. Instant complete mixing with a mass balance (exact only within section-1 approximations); no plume/dispersion model, currents, environmental impact, or regulatory discharge limits. This does not establish environmental compliance or a discharge permit.">يستخدم Qb وCb الحيين من قسم ١. خلط كامل فوري بموازنة كتلة دقيقة ضمن تقريبات قسم ١؛ لا نموذج انتشار/عمود تصريف ولا تيارات ولا أثر بيئي ولا حدود تصريف تنظيمية. لا يثبت مطابقة بيئية أو تصريح تصريف.</p>
+<div class="grid"><div class="field"><label for="brSeaQ" data-ar="تدفق ماء بحر تخفيف (m³/h)" data-en="Dilution seawater flow (m³/h)">تدفق ماء بحر تخفيف (m³/h)</label><input id="brSeaQ" type="number" step="any" value="500" inputmode="decimal"></div><div class="field"><label for="brSeaTds" data-ar="TDS ماء البحر (mg/L)" data-en="Seawater TDS (mg/L)">TDS ماء البحر (mg/L)</label><input id="brSeaTds" type="number" step="any" value="35000" inputmode="decimal"></div></div>
+<div class="outs"><div class="out"><div class="k" data-ar="Qb مركز (من قسم ١)" data-en="Qb brine (from section 1)">Qb مركز (من قسم ١)</div><div class="v" id="brQb">—</div><div class="u">m³/h</div></div><div class="out"><div class="k" data-ar="Cb مركز (من قسم ١)" data-en="Cb brine (from section 1)">Cb مركز (من قسم ١)</div><div class="v" id="brCb">—</div><div class="u">mg/L</div></div><div class="out"><div class="k" data-ar="عامل تركيز Cb/Cf" data-en="Concentration factor Cb/Cf">عامل تركيز Cb/Cf</div><div class="v" id="brCF">—</div><div class="u">—</div></div><div class="out"><div class="k" data-ar="TDS بعد الخلط (تقريبي ضمن تقريبات قسم ١)" data-en="TDS after mixing (approx., within section-1 approximations)">TDS بعد الخلط (تقريبي ضمن تقريبات قسم ١)</div><div class="v" id="brMix">—</div><div class="u">mg/L</div></div><div class="out"><div class="k" data-ar="ملح مصروف مع المركز" data-en="Salt discharged with brine">ملح مصروف مع المركز</div><div class="v" id="brSalt">—</div><div class="u">t/day</div></div><div class="out"><div class="k" data-ar="نسبة تخفيف Q_sea/Qb" data-en="Dilution ratio Q_sea/Qb">نسبة تخفيف Q_sea/Qb</div><div class="v" id="brDilution">—</div><div class="u">—</div></div></div>
+<div id="brWarn" class="warn" role="status" style="display:none"></div>
+</section>
+<section class="card" id="csv">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V12M9 20V6M14 20v-9M19 20V9M2 20h20"/></svg></span><span data-ar="٨) بيانات تدفق/TMP — استيراد CSV صارم وملاءمة اضمحلال" data-en="8) Flux/TMP data — strict CSV import and decay fit">٨) بيانات تدفق/TMP — استيراد CSV صارم وملاءمة اضمحلال</span></h2>
+<div class="formula">time_h,flux_lmh        (or)        time_h,tmp_bar
+0,25.0
+10,24.0
+...   →   flux: J = J0·exp(−k·t)   ·   TMP: TMP = TMP0·exp(+k·t)   (log-linear least squares; half-life / doubling time = ln2/k)</div>
+<p class="note" data-ar="الصق CSV بعمودين عنوانهما بالضبط time_h,flux_lmh أو time_h,tmp_bar أو ارفع ملفاً (يُحلَّل فوراً). الرفض صارم وبلا تطبيع صامت: NaN/Infinity/سالب/صفر للقيمة/زمن مكرر أو غير متزايد/خلايا زائدة أو ناقصة/اقتباس مشوّه/عنوان خاطئ = رفض كامل برسالة تحدد الصف (الحد 10000 صف و5 MB للنص الملصق/الملف). العيّنة المدمجة اصطناعية موسومة بوضوح وليست قياساً. الملاءمة وصفية لبياناتك لا تنبؤ عمر غشاء." data-en="Paste a two-column CSV headed exactly time_h,flux_lmh or time_h,tmp_bar, or upload a file (analyzed immediately). Rejection is strict with no silent normalization: NaN/Infinity/negative/zero value/duplicate or non-increasing time/extra or missing cells/malformed quoting/wrong header = full rejection with a row-naming message (limit 10,000 rows and 5 MB for pasted text/file). The built-in sample is clearly labelled synthetic, not a measurement. The fit describes your data; it is not a membrane-life prediction.">الصق CSV بعمودين عنوانهما بالضبط time_h,flux_lmh أو time_h,tmp_bar أو ارفع ملفاً (يُحلَّل فوراً). الرفض صارم وبلا تطبيع صامت: NaN/Infinity/سالب/صفر للقيمة/زمن مكرر أو غير متزايد/خلايا زائدة أو ناقصة/اقتباس مشوّه/عنوان خاطئ = رفض كامل برسالة تحدد الصف (الحد 10000 صف). العيّنة المدمجة اصطناعية موسومة بوضوح وليست قياساً. الملاءمة وصفية لبياناتك لا تنبؤ عمر غشاء.</p>
+<div class="field"><label for="csvText" data-ar="نص CSV (time_h,flux_lmh أو time_h,tmp_bar)" data-en="CSV text (time_h,flux_lmh or time_h,tmp_bar)">نص CSV (time_h,flux_lmh أو time_h,tmp_bar)</label>
+<textarea class="csv" id="csvText" spellcheck="false" placeholder="time_h,flux_lmh&#10;0,25.0&#10;10,24.0&#10;20,23.1"></textarea></div>
+<div class="heroacts">
+<button class="btn" id="csvAnalyze" type="button" data-ar="حلّل CSV" data-en="Analyze CSV">حلّل CSV</button>
+<button class="btn ghost" id="csvSample" type="button" data-ar="حمّل عيّنة اصطناعية موسومة" data-en="Load labelled synthetic sample">حمّل عيّنة اصطناعية موسومة</button>
+<button class="btn ghost" id="csvClear" type="button" data-ar="مسح" data-en="Clear">مسح</button>
+<span style="position:relative;display:inline-block"><input id="csvFile" type="file" accept=".csv,text/csv,text/plain" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer" aria-label="ارفع ملف CSV"><label class="btn ghost" for="csvFile" style="display:inline-block" data-ar="ارفع ملف CSV" data-en="Upload CSV file">ارفع ملف CSV</label></span>
+</div>
+<div id="csvStatus" role="alert" style="margin-top:10px"></div>
+<div class="outs">
+<div class="out"><div class="k" data-ar="عدد صفوف n" data-en="Row count n">عدد صفوف n</div><div class="v" id="csN">—</div><div class="u">—</div></div>
+<div class="out"><div class="k" data-ar="قيمة ابتدائية ملائمة J0/TMP0" data-en="Fitted initial value J0/TMP0">قيمة ابتدائية ملائمة J0/TMP0</div><div class="v" id="csJ0">—</div><div class="u csUnit">LMH أو bar</div></div>
+<div class="out"><div class="k" data-ar="ثابت اضمحلال/نمو k" data-en="Decay/growth constant k">ثابت اضمحلال/نمو k</div><div class="v" id="csK">—</div><div class="u">1/h</div></div>
+<div class="out"><div class="k" data-ar="نصف عمر / زمن تضاعف" data-en="Half-life / doubling time">نصف عمر / زمن تضاعف</div><div class="v" id="csHalf">—</div><div class="u">h</div></div>
+<div class="out"><div class="k" data-ar="RMSE" data-en="RMSE">RMSE</div><div class="v" id="csRmse">—</div><div class="u csUnit">LMH أو bar</div></div>
+<div class="out"><div class="k" data-ar="R²" data-en="R²">R²</div><div class="v" id="csR2">—</div><div class="u">—</div></div>
+<div class="out"><div class="k" data-ar="أول / آخر قيمة" data-en="First / last value">أول / آخر قيمة</div><div class="v" id="csFirstLast">—</div><div class="u csUnit">LMH أو bar</div></div>
+<div class="out"><div class="k" data-ar="تغير أول→آخر" data-en="First→last change">تغير أول→آخر</div><div class="v" id="csChange">—</div><div class="u">%</div></div>
+</div>
+<canvas class="chart" id="csvChart" role="img" aria-label="رسم تدفق أو TMP مقابل الزمن مع ملاءمة أُسية"></canvas>
+</section>
+<section class="card" id="export">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span><span data-ar="٩) تصدير النتائج الحالية" data-en="9) Export current results">٩) تصدير النتائج الحالية</span></h2>
+<p class="note" data-ar="يصدّر فعلياً كل المدخلات والنتائج الحالية (وملاءمة CSV إن حُلّلت) كملف CSV أو JSON ينزّل على جهازك، مع وحدة ومصدر لكل قيمة وحقل valid. القيم النصية في CSV معقّمة ضد حقن الصيغ. التصدير محظور عند مدخلات غير صالحة أو نتائج غير منتهية." data-en="Actually exports all current inputs and results (plus the CSV fit if analyzed) as a CSV or JSON file downloaded to your device, with a unit and source for every value and a valid field. Text values in the CSV are sanitized against formula injection. Export is blocked for invalid inputs or non-finite results.">يصدّر فعلياً كل المدخلات والنتائج الحالية (وملاءمة CSV إن حُلّلت) كملف CSV أو JSON ينزّل على جهازك، مع وحدة ومصدر لكل قيمة وحقل valid. القيم النصية في CSV معقّمة ضد حقن الصيغ. التصدير محظور عند مدخلات غير صالحة أو نتائج غير منتهية.</p>
+<div class="heroacts">
+<button class="btn" id="expCsv" type="button" data-ar="نزّل CSV" data-en="Download CSV">نزّل CSV</button>
+<button class="btn" id="expJson" type="button" data-ar="نزّل JSON" data-en="Download JSON">نزّل JSON</button>
+</div>
+<div id="expStatus" class="ok" role="status" style="margin-top:8px"></div>
+<h3 data-ar="مراجع علمية مختصرة" data-en="Selected scientific references">مراجع علمية مختصرة</h3>
+<p class="note">van't Hoff (1887) · Wijmans &amp; Baker, J. Membrane Sci. 107 (1995) · Baker, <i>Membrane Technology and Applications</i> (2012) · Mulder, <i>Basic Principles of Membrane Technology</i> (1996) · Elimelech &amp; Phillip, Science 333 (2011) · Spiegler &amp; El-Sayed, Desalination 134 (2001) · Michaels (1968) · Hermia, Trans. IChemE 60 (1982) · Belfort, Davis &amp; Zydney, J. Membrane Sci. 96 (1994) · Strathmann, <i>Ion-Exchange Membrane Separation Processes</i> (2004) · El-Dessouky &amp; Ettouney, <i>Fundamentals of Salt Water Desalination</i> (2002) · Lattemann &amp; Höpner, Desalination 220 (2008). <span data-ar="التفاصيل وحدود كل نموذج في docs/MODEL_NOTES.md وdocs/REFERENCES.md بالمستودع." data-en="Details and per-model limits are in docs/MODEL_NOTES.md and docs/REFERENCES.md in the repository.">التفاصيل وحدود كل نموذج في docs/MODEL_NOTES.md وdocs/REFERENCES.md بالمستودع.</span></p>
+</section>
+<footer>
+<p class="credit"><span data-ar="المطور مرتضى" data-en="المطور مرتضى">المطور مرتضى</span> / Developer Mortada · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</p>
+<p><a href="https://murtaza-omr.github.io/lab-desalination-membrane/" data-ar="المعاينة" data-en="Preview">المعاينة</a> · <a href="https://github.com/Murtaza-omr/lab-desalination-membrane" data-ar="المستودع" data-en="Repository">المستودع</a> · <a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified platform">المنصة الموحدة</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a></p>
+<p><span data-ar="تواصل:" data-en="Contact:">تواصل:</span> <a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a></p>
+<p class="nums"><a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p>
+<p class="note" data-ar="نماذج تعليمية مبسّطة موسومة — ليست تصميم محطة ولا سلامة ولا مطابقة كود." data-en="Labelled simplified educational models — not plant design, safety, or code compliance.">نماذج تعليمية مبسّطة موسومة — ليست تصميم محطة ولا سلامة ولا مطابقة كود.</p>
+</footer>
+</div>
+<button id="sabBtn" type="button" aria-label="صابونة AI — مساعدة المختبر" aria-expanded="false" aria-controls="sabPanel"><span class="eye l"></span><span class="eye r"></span></button>
+<div id="sabPanel" role="dialog" aria-label="صابونة AI">
+<header><span id="sabTitle">صابونة AI</span><button class="btn ghost" id="sabClose" type="button" aria-label="إغلاق">✕</button></header>
+<div id="sabMsgs" aria-live="polite"></div>
+<div class="chips" id="sabChips"></div>
+<form id="sabForm"><input id="sabInput" type="text" autocomplete="off" maxlength="2000" aria-label="اسأل صابونة AI" placeholder="اسأل صابونة AI…"><button class="btn" type="submit" data-ar="إرسال" data-en="Send">إرسال</button></form>
+</div>
+<script>
+
+"use strict";
+const $=id=>document.getElementById(id);
+const RGAS=8.314462618,FARADAY=96485.33212,MNACL=58.44;
+let lang="ar",state={},csvStats=null,csvSynthetic=false,csvPoints=null,csvSnapshot=null,csvError=false,csvEdited=false,csvErrorMsg=null,expMsg=null;
+function fmt(x,d){if(x===null||x===undefined||typeof x!=="number"||!isFinite(x))return "—";d=(d===undefined?4:d);
+if(x!==0&&(Math.abs(x)<1e-3||Math.abs(x)>=1e6))return x.toExponential(3);
+let r=Number(x.toFixed(d));if(r===0&&x!==0)return x.toExponential(2);
+// never round up to a misleading exact 100 (e.g. 99.9999%): truncate toward zero instead
+if(Math.abs(x)<100&&Math.abs(r)>=100){const f=Math.pow(10,d);r=Math.trunc(x*f)/f;return r.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+return r.toLocaleString("en-US",{maximumFractionDigits:d});}
+function num(id){return parseFloat($(id).value);}
+function set(id,val){const el=$(id);if(el)el.textContent=val;}
+const logEntries=[];
+function renderLog(){const ul=$("eventLog");if(!ul)return;ul.innerHTML="";logEntries.forEach(e=>{const li=document.createElement("li");li.innerHTML="<b>"+e.t+"</b> — ";li.appendChild(document.createTextNode(lang==="ar"?e.ar:e.en));ul.appendChild(li);});}
+function logEvent(ar,en){const t=new Date().toLocaleTimeString("en-GB");logEntries.unshift({t,ar,en});while(logEntries.length>30)logEntries.pop();renderLog();}
+function warnBox(id,msgs){const w=$(id);if(!w)return;w.style.display=msgs.length?"block":"none";w.textContent=msgs.join(" ");}
+function piBar(tds,phi,tempC){return 2*phi*(tds/MNACL)*RGAS*(tempC+273.15)/1e5;}
+function logMean(a,b){if(!(a>0)||!(b>0)||!isFinite(a)||!isFinite(b))return NaN;if(a===b)return a;
+// stable near a≈b: logMean = m·x/atanh(x), x=(a-b)/(a+b), m=(a+b)/2; series for small x
+const x=(a-b)/(a+b),m=(a+b)/2,ax=Math.abs(x);
+if(ax<0.01){const x2=x*x;return m/(1+x2/3+x2*x2/5+x2*x2*x2/7+x2*x2*x2*x2/9);}
+return m*x/Math.atanh(x);}
+// [id,name,min,max,exclMin,exclMax,isInt]
+const FIELDS=[
+["roCf","Cf",0,200000,1,0,0],["roR","R%",0,100,1,1,0],["roPf","Pf",0,200,1,0,0],["roPp","Pp",0,200,0,0,0],
+["roA","A",0,20,1,0,0],["roRej","rejection%",0,100,0,1,0],["roDP","ΔP",0,50,0,0,0],
+["roEtaP","pump η%",0,100,1,0,0],["roEtaE","ERD η%",0,100,0,0,0],["roQp","Qp",0,1e6,1,0,0],
+["roT","T°C",0,80,0,0,0],["roPhi","φ",0,2,1,0,0],["roElemArea","element area",0,1000,1,0,0],
+["cpK","k",0,1e5,1,0,0],["cpB","B",0,100,0,0,0],
+["foRm","Rm",0,1e4,1,0,0],["foRf","Rf",0,1e4,0,0,0],["foMu","μ fouling",0,100,1,0,0],
+["foJt","J target",0,1000,1,0,0],["foClean","cleaning%",0,100,0,0,0],["foGrowth","Rf growth",0,1e6,0,0,0],
+["foTmpLim","required-NDP limit",0,200,1,0,0],
+["nfR","pore r",0,1e6,1,0,0],["nfPor","porosity%",0,100,1,1,0],["nfThick","δ film",0,1e4,1,0,0],
+["nfTau","τ",1,100,0,0,0],["nfDP","ΔP NF",0,200,0,0,0],["nfMu","μ NF",0,100,1,0,0],
+["nfMW","MW",0,1e9,1,0,0],["nfMWCO","MWCO",0,1e9,1,0,0],["nfSteep","steepness s",0,50,1,0,0],
+["edQ","ED Q",0,1e6,1,0,0],["edFeed","ED feed TDS",0,200000,1,0,0],["edProd","ED product TDS",0,200000,0,0,0],
+["edPairs","cell pairs N",1,100000,0,0,1],["edXi","current eff.%",0,100,1,0,0],["edVpair","V/pair",0,10,1,0,0],
+["edArea","cell area",0,1000,1,0,0],["edD","D salt",0,1000,1,0,0],["edDelta","δ boundary",0,1e5,1,0,0],
+["edTm","t_m",0,1,0,0,0],["edTs","t_s",0,1,0,0,0],
+["medQ","MED Q",0,1e6,1,0,0],["medGor","GOR",0,50,1,0,0],["medStages","MED stages",1,100,0,0,1],
+["medTtop","T top",0,200,0,0,0],["medTlast","T last",0,200,0,0,0],["medU","U",0,100,1,0,0],
+["medLambda","λ latent",0,5000,1,0,0],
+["brSeaQ","dilution flow",0,1e7,0,0,0],["brSeaTds","seawater TDS",0,200000,0,0,0]];
+function rangeText(f){const[,name,mn,mx,exMn,exMx,isInt]=f;
+return name+" ("+f[0]+"): "+(exMn?mn+" < value":"value ≥ "+mn)+" , "+(exMx?"value < "+mx:"value ≤ "+mx)+(isInt?", integer":"");}
+function validate(){const bad=[],badIds=new Set();
+for(const f of FIELDS){const[id]=f;const v=num(id);
+const[,name,mn,mx,exMn,exMx,isInt]=f;
+if(!isFinite(v)||(exMn?v<=mn:v<mn)||(exMx?v>=mx:v>mx)||(isInt&&!Number.isInteger(v))){bad.push(rangeText(f));badIds.add(id);}}
+const cross=(cond,name,ids)=>{if(cond){bad.push(name);ids.forEach(i=>badIds.add(i));}};
+if(isFinite(num("roPp"))&&isFinite(num("roPf")))cross(num("roPp")>=num("roPf"),"Pp < Pf (roPp/roPf)",["roPp","roPf"]);
+if(isFinite(num("roDP"))&&isFinite(num("roPf")))cross(num("roDP")>=num("roPf"),"ΔP < Pf (roDP/roPf)",["roDP","roPf"]);
+if(isFinite(num("edProd"))&&isFinite(num("edFeed")))cross(num("edProd")>=num("edFeed"),"ED product TDS < feed TDS (edProd/edFeed)",["edProd","edFeed"]);
+if(isFinite(num("edTm"))&&isFinite(num("edTs")))cross(num("edTm")<=num("edTs"),"t_m > t_s (edTm/edTs)",["edTm","edTs"]);
+if(isFinite(num("medTtop"))&&isFinite(num("medTlast")))cross(num("medTtop")<=num("medTlast"),"T_top > T_last (medTtop/medTlast)",["medTtop","medTlast"]);
+return{bad,badIds};}
+function roFluxAt(Rfrac){const Cf=num("roCf"),Cp=(1-num("roRej")/100)*Cf;
+const Cb=(Cf-Rfrac*Cp)/(1-Rfrac),Cfb=logMean(Cb,Cf);
+const ndp=num("roPf")-num("roPp")-(piBar(Cfb,num("roPhi"),num("roT"))-piBar(Cp,num("roPhi"),num("roT")))-num("roDP")/2;
+return ndp>0?num("roA")*ndp:null;}
+function compute(){
+const{bad,badIds}=validate();
+FIELDS.forEach(f=>{const el=$(f[0]);if(el){if(badIds.has(f[0]))el.setAttribute("aria-invalid","true");else el.removeAttribute("aria-invalid");}});
+if(bad.length){$("globalWarn").textContent=(lang==="ar"?"⚠ مدخلات غير صالحة — الحقول المميزة بالأحمر، والنطاقات المسموحة فعلياً هي: ":"⚠ Invalid inputs — fields highlighted in red; the actually allowed ranges are: ")+bad.join("؛ ")+(lang==="ar"?". القيم يجب أن تكون منتهية أيضاً.":". Values must also be finite.");
+document.querySelectorAll(".kpi .v,.out .v").forEach(el=>{if(!/^cs/.test(el.id))el.textContent="—";});
+["roWarn","cpWarn","foWarn","nfWarn","edWarn","medWarn","brWarn"].forEach(id=>warnBox(id,[]));
+const cv=$("dashChart");if(cv){const o=setupCanvas(cv);o.ctx.clearRect(0,0,o.W,o.H);}
+state={valid:false,invalid:bad};return;}
+$("globalWarn").textContent="";
+const s={valid:true,warnings:[]};const W=s.warnings;
+// 1 RO
+const Cf=num("roCf"),R=num("roR")/100,Pf=num("roPf"),Pp=num("roPp"),A=num("roA"),rej=num("roRej")/100;
+const dP=num("roDP"),Qp=num("roQp"),phi=num("roPhi"),tempC=num("roT");
+const Cp=(1-rej)*Cf,Cb=(Cf-R*Cp)/(1-R),Cfb=logMean(Cb,Cf);
+const piF=piBar(Cf,phi,tempC),piFb=piBar(Cfb,phi,tempC),piP=piBar(Cp,phi,tempC);
+const ndp=Pf-Pp-(piFb-piP)-dP/2;
+const Jw=ndp>0?A*ndp:null,area=Jw?Qp*1000/Jw:null;
+let elems=area?Math.ceil(area/num("roElemArea")):null;
+if(elems!==null&&!isFinite(elems))elems=null;
+const Qf=Qp/R,Qb=Qf-Qp,pump=Pf*Qf/(36*num("roEtaP")/100),erd=num("roEtaE")/100*(Pf-dP)*Qb/36;
+const secRaw=(pump-erd)/Qp,sec=ndp>0?secRaw:null;
+const thermoFactor=R<1e-8?(1+R/2+R*R/3):(-Math.log1p(-R)/R); // R→0 limit = 1
+const thermo=piF*thermoFactor/36;
+const rmaxDen=Pf-Pp-dP;let rmax=rmaxDen>0?(1-piF/rmaxDen)*100:null;
+if(rmax!==null&&rmax>100)rmax=null;
+s.ro={feed_tds_mg_L:Cf,recovery_percent:num("roR"),feed_pressure_bar:Pf,permeate_pressure_bar:Pp,permeability_A_LMH_bar:A,observed_rejection_percent:num("roRej"),pressure_drop_bar:dP,pump_efficiency_percent:num("roEtaP"),erd_efficiency_percent:num("roEtaE"),product_flow_m3_h:Qp,temperature_C:tempC,osmotic_coefficient_phi:phi,element_area_m2:num("roElemArea"),pi_feed_bar_approx:piF,permeate_tds_mg_L_approx:Cp,brine_tds_mg_L:Cb,logmean_tds_mg_L:Cfb,pi_logmean_bar_approx:piFb,ndp_bar:ndp,flux_Jw_LMH:Jw,membrane_area_m2:area,elements_ceil:elems,feed_flow_m3_h:Qf,brine_flow_m3_h:Qb,pump_power_kW:pump,erd_recovered_kW:erd,sec_net_kWh_m3:sec,sec_thermo_min_kWh_m3_approx:thermo,max_osmotic_recovery_percent_approx:rmax};
+set("roPiF",fmt(piF,2));set("roCp",fmt(Cp,1));set("roCb",fmt(Cb,0));set("roCfb",fmt(Cfb,0));set("roPiFb",fmt(piFb,2));
+set("roNDP",fmt(ndp,2));set("roJw",fmt(Jw,2));set("roArea",fmt(area,0));set("roElem",fmt(elems,0));
+set("roQf",fmt(Qf,1));set("roQb",fmt(Qb,1));set("roPump",fmt(pump,1));set("roErd",fmt(erd,1));set("roSec",fmt(sec,3));
+set("roThermo",fmt(thermo,3));set("roRmax",fmt(rmax,1));
+const roMsgs=[];
+if(ndp<=0){W.push("ndp_non_positive","sec_undefined_ndp_non_positive");roMsgs.push(lang==="ar"?"⚠ NDP≤0: لا تدفق ماء موجب بهذه المدخلات — Jw والمساحة والعناصر وSEC غير معرّفة (—) وغير قابلة للتحقق بهذا الاسترجاع، ولا مساحة سالبة. ارفع Pf أو خفّض الاسترجاع/TDS.":"⚠ NDP≤0: no positive water flux at these inputs — Jw, area, elements and SEC are undefined (—) and not achievable at this recovery, never a negative area. Raise Pf or lower recovery/TDS.");}
+if(rmaxDen<=0){W.push("rmax_undefined_nonpositive_pressure_margin");roMsgs.push(lang==="ar"?"⚠ أقصى استرجاع تناضحي تقريبي غير معرّف (—): Pf−Pp−ΔP≤0، فلا هامش ضغط أصلاً — لا قيمة سالبة أو فوق 100% مستحيلة.":"⚠ Approx. max osmotic recovery is undefined (—): Pf−Pp−ΔP≤0, so there is no pressure margin at all — no impossible negative or >100% value.");}
+else if(rmax===null){W.push("rmax_above_100_undefined");roMsgs.push(lang==="ar"?"⚠ أقصى استرجاع تناضحي تقريبي غير معرّف (—): الناتج فوق 100% مستحيل فيزيائياً بهذه المدخلات.":"⚠ Approx. max osmotic recovery is undefined (—): the result exceeds 100%, physically impossible at these inputs.");}
+else if(rmax<=0){W.push("rmax_non_positive");roMsgs.push(lang==="ar"?"⚠ أقصى استرجاع تناضحي تقريبي سالب/صفر ("+fmt(rmax,1)+"%): الضغط المتاح لا يتجاوز π التغذية تقريباً — قيمة مستحيلة كاسترجاع فعلي، معروضة للتشخيص فقط مع هذا التحذير.":"⚠ Approx. max osmotic recovery is negative/zero ("+fmt(rmax,1)+"%): available pressure barely exceeds feed π — impossible as an actual recovery, shown for diagnosis only with this warning.");}
+else if(num("roR")>rmax){W.push("recovery_above_rmax_approx");roMsgs.push(lang==="ar"?"⚠ الاسترجاع فوق أقصى استرجاع تناضحي تقريبي — راجع Pf والاسترجاع (تقريب يهمل Cp واستقطاب التركيز).":"⚠ Recovery exceeds the approx. max osmotic recovery — check Pf and recovery (approximation neglects Cp and polarization).");}
+if(sec!==null&&sec<0){W.push("sec_negative");roMsgs.push(lang==="ar"?"⚠ SEC صافي سالب: قدرة ERD المستردة تتجاوز قدرة المضخة بهذه الكفاءات/الضغوط — تركيبة غير واقعية.":"⚠ Net SEC is negative: recovered ERD power exceeds pump power at these efficiencies/pressures — an unrealistic combination.");}
+else if(sec!==null&&sec<thermo){W.push("sec_below_thermo_min_approx");roMsgs.push(lang==="ar"?"⚠ SEC الصافي دون الحد الثرموديناميكي المثالي التقريبي — تركيبة كفاءات/ضغوط غير واقعية على الأرجح، راجع المدخلات (الحد نفسه تقريبي بمكافئ NaCl).":"⚠ Net SEC is below the approximate ideal thermodynamic minimum — the efficiency/pressure combination is most likely unrealistic; check inputs (the minimum itself is a NaCl-equivalent approximation).");}
+if(area!==null&&elems===null){W.push("elements_overflow");roMsgs.push(lang==="ar"?"⚠ عدد العناصر فيض عددي (مساحة ضخمة/عنصر متناهي الصغر) — يعرض (—) لا Infinity.":"⚠ Element count overflowed (huge area / vanishing element size) — shown as (—), not Infinity.");}
+if(Cb>90000){W.push("brine_tds_very_high_scaling_not_modelled");roMsgs.push(lang==="ar"?"ℹ Cb مرتفع جداً: مخاطر ترسيب قشري وحدود ذوبان حقيقية غير ممثلة في هذا النموذج.":"ℹ Cb is very high: real scaling/solubility limits are not represented in this model.");}
+warnBox("roWarn",roMsgs);
+// 2 Concentration polarization
+const kCP=num("cpK"),B=num("cpB");
+let cpMod=null,Cw=null,CpImp=null,rejIntr=null,rejObs=null,wallRatio=null,cpOverflow=false;
+// Coupled film theory: (Cw-Cp)/(Cfb-Cp)=exp(Jw/k), Cp=B*Cw/(Jw+B)=alpha*Cw
+// => Cw = E*Cfb/(1+alpha*(E-1)), Cp = alpha*Cw. CP modulus reported is E itself.
+if(Jw!==null){const E=Math.exp(Jw/kCP);
+if(!isFinite(E))cpOverflow=true;
+else{const alpha=B/(Jw+B);const cw=E*Cfb/(1+alpha*(E-1));const cpI=alpha*cw;
+if(isFinite(cw)&&isFinite(cpI)){cpMod=E;Cw=cw;CpImp=cpI;wallRatio=Cw/Cfb;
+rejIntr=Cw>0?(1-CpImp/Cw)*100:null;rejObs=(1-CpImp/Cfb)*100;}
+else cpOverflow=true;}}
+s.cp={k_LMH:kCP,B_LMH:B,Jw_used_LMH:Jw,Cfb_used_mg_L:Cfb,cp_modulus:cpMod,wall_tds_mg_L:Cw,wall_to_Cfb_ratio:wallRatio,permeate_tds_implicit_mg_L:CpImp,intrinsic_rejection_percent:rejIntr,observed_rejection_vs_Cfb_percent:rejObs};
+set("cpJw",fmt(Jw,2));set("cpCfb",fmt(Cfb,0));set("cpMod",fmt(cpMod,3));set("cpCw",fmt(Cw,0));
+set("cpCp",fmt(CpImp,1));set("cpRejIntr",fmt(rejIntr,3));set("cpRejObs",fmt(rejObs,3));
+const cpMsgs=[];
+if(Jw===null){W.push("cp_undefined_no_positive_Jw");cpMsgs.push(lang==="ar"?"⚠ لا Jw موجب من قسم ١ (NDP≤0) — نتائج استقطاب التركيز غير معرّفة.":"⚠ No positive Jw from section 1 (NDP≤0) — polarization results are undefined.");}
+else if(cpOverflow){W.push("cp_overflow_undefined");cpMsgs.push(lang==="ar"?"⚠ فيض عددي في exp(Jw/k) (k صغير جداً مقابل Jw) — معامل CP وتركيز الجدار وCp الضمني غير معرّفة (—) لا Infinity. ارفع k أو خفّض Jw.":"⚠ Numeric overflow in exp(Jw/k) (k far too small vs Jw) — CP modulus, wall concentration and implicit Cp are undefined (—), not Infinity. Raise k or lower Jw.");}
+else{
+if(B>1){W.push("cp_B_implausibly_high");cpMsgs.push(lang==="ar"?"⚠ نفاذية الملح B ضخمة (>1 LMH) لغشاء RO نموذجي — قيمة غير معقولة على الأرجح، راجع B ووحداتها؛ Cp الضمني والرفض مشكوك فيهما.":"⚠ Salt permeability B is huge (>1 LMH) for a typical RO membrane — most likely implausible; check B and its units. Implicit Cp and rejection are doubtful.");}
+if(rejIntr!==null&&rejIntr<95){W.push("cp_rejection_collapsed");cpMsgs.push(lang==="ar"?"⚠ الرفض الذاتي منهار/منخفض جداً لغشاء RO (<95%): تركيبة B/Jw غير واقعية — لا تعتمد Cp الضمني.":"⚠ Intrinsic rejection is collapsed/very low for an RO membrane (<95%): an unrealistic B/Jw combination — do not rely on the implicit Cp.");}
+if(CpImp!==null&&(CpImp>Cfb||rejObs<0)){W.push("cp_negative_observed_rejection");cpMsgs.push(lang==="ar"?"⚠ Cp الضمني يتجاوز Cfb (رفض ملحوظ سالب) — تركيبة B/Jw غير واقعية لغشاء RO.":"⚠ Implicit Cp exceeds Cfb (negative observed rejection) — an unrealistic B/Jw combination for an RO membrane.");}
+if(cpMod>1.5){W.push("cp_very_high");cpMsgs.push(lang==="ar"?"⚠ معامل CP مرتفع جداً (>1.5): تركيز جدار عالٍ، مخاطر ترسيب ورفض ملحوظ متدهور — خفّض Jw أو ارفع k (سرعة عرضية).":"⚠ CP modulus very high (>1.5): high wall concentration, scaling risk and degraded observed rejection — lower Jw or raise k (crossflow).");}
+else if(cpMod>1.3){W.push("cp_high");cpMsgs.push(lang==="ar"?"⚠ معامل CP عالٍ (>1.3): استقطاب تركيز مؤثر على الرفض والترسيب.":"⚠ CP modulus high (>1.3): polarization materially affects rejection and scaling.");}}
+warnBox("cpWarn",cpMsgs);
+// 3 Fouling
+const Rm=num("foRm")*1e14,Rf=num("foRf")*1e14,mu=num("foMu")*1e-3,Jt=num("foJt");
+const decline=Rf/(Rm+Rf)*100;
+const Jfoul=ndp>0?ndp*1e5/(mu*(Rm+Rf))*3.6e6:null;
+const Jclean=ndp>0?ndp*1e5/(mu*Rm)*3.6e6:null;
+const ndpReq=(Jt/3.6e6)*mu*(Rm+Rf)/1e5;
+const feedPapprox=ndpReq+Pp+(piFb-piP)+dP/2; // Pf = NDP + Pp + (πfb−πp) + ΔP/2, inverting section-1 NDP
+const RfAfter=Rf*(1-num("foClean")/100);
+const Jafter=ndp>0?ndp*1e5/(mu*(Rm+RfAfter))*3.6e6:null;
+const lostRec=(Jfoul!==null&&Jclean!==null&&Jclean>Jfoul)?(Jafter-Jfoul)/(Jclean-Jfoul)*100:null;
+let days=null;const RfMax=num("foTmpLim")*1e5/(mu*(Jt/3.6e6))-Rm; // limit is on the same required-NDP basis
+if(ndpReq>=num("foTmpLim"))days=0;
+else if(num("foGrowth")>0)days=(RfMax-Rf)/(num("foGrowth")*1e12);
+s.fouling={Rm_1e14_per_m:num("foRm"),Rf_1e14_per_m:num("foRf"),viscosity_mPa_s:num("foMu"),target_flux_LMH:Jt,cleaning_efficiency_percent:num("foClean"),Rf_growth_1e12_per_m_day:num("foGrowth"),ndp_limit_bar:num("foTmpLim"),flux_fouled_LMH:Jfoul,flux_clean_LMH:Jclean,flux_decline_percent:decline,ndp_required_bar:ndpReq,feed_pressure_approx_bar:feedPapprox,flux_after_cleaning_LMH:Jafter,lost_flux_recovery_percent:lostRec,days_to_ndp_limit_linear_approx:days};
+set("foJ",fmt(Jfoul,2));set("foJclean",fmt(Jclean,2));set("foDecline",fmt(decline,1));set("foTmp",fmt(ndpReq,2));set("foFeedP",fmt(feedPapprox,2));
+set("foJafter",fmt(Jafter,2));set("foRecovery",fmt(lostRec,1));set("foDays",fmt(days,1));
+const foMsgs=[];
+if(ndp<=0){W.push("fouling_flux_undefined_ndp_non_positive");foMsgs.push(lang==="ar"?"⚠ NDP≤0 من قسم ١ — تدفقات التلوث عند NDP غير معرّفة؛ NDP اللازم لهدف J ما زال محسوباً.":"⚠ NDP≤0 from section 1 — fouling fluxes at NDP are undefined; NDP required for target J is still computed.");}
+if(ndpReq>=num("foTmpLim")){W.push("ndp_required_at_or_above_limit");foMsgs.push(lang==="ar"?"⚠ NDP اللازم بلغ حد NDP اللازم أو تجاوزه أصلاً (نفس الأساس) — الزمن حتى الحد صفر ضمن النموذج.":"⚠ Required NDP already reaches/exceeds the required-NDP limit (same basis) — time to limit is zero within the model.");}
+else if(num("foGrowth")===0){W.push("fouling_zero_growth_no_limit");foMsgs.push(lang==="ar"?"ℹ نمو Rf صفر: لا بلوغ لحد NDP اللازم ضمن نموذج النمو الخطي الموسوم (الزمن —).":"ℹ Rf growth is zero: the required-NDP limit is never reached within the labelled linear-growth model (time —).");}
+if(Rf===0){W.push("fouling_zero_Rf_recovery_undefined");foMsgs.push(lang==="ar"?"ℹ Rf=0: لا تدفق مفقود، فاسترجاع التنظيف غير معرّف (—).":"ℹ Rf=0: no lost flux, so cleaning recovery is undefined (—).");}
+warnBox("foWarn",foMsgs);
+// 4 NF/UF/MF
+const rPore=num("nfR")*1e-9,eps=num("nfPor")/100,delta=num("nfThick")*1e-6;
+const perm=eps*rPore*rPore*1e5/(8*num("nfMu")*1e-3*num("nfTau")*delta)*3.6e6; // LMH/bar, direct (defined at ΔP=0)
+const Jnf=perm*num("nfDP");
+const rejLog=100/(1+(1/9)*Math.pow(num("nfMWCO")/num("nfMW"),num("nfSteep")));
+const diam=2*num("nfR");
+let clsEn,clsAr;
+if(diam<1){clsEn="RO/NF dense range (approx.)";clsAr="نطاق RO/NF كثيف (تقريبي)";}
+else if(diam<=2){clsEn="NF range (approx.)";clsAr="نطاق NF (تقريبي)";}
+else if(diam<=100){clsEn="UF range (approx.)";clsAr="نطاق UF (تقريبي)";}
+else if(diam<=10000){clsEn="MF range (approx.)";clsAr="نطاق MF (تقريبي)";}
+else{clsEn="Beyond MF — particle filtration (approx.)";clsAr="أبعد من MF — ترشيح جسيمات (تقريبي)";}
+s.nf={pore_radius_nm:num("nfR"),porosity_percent:num("nfPor"),thickness_um:num("nfThick"),tortuosity:num("nfTau"),deltaP_bar:num("nfDP"),viscosity_mPa_s:num("nfMu"),solute_MW_Da:num("nfMW"),MWCO_Da:num("nfMWCO"),logistic_steepness:num("nfSteep"),flux_LMH_approx:Jnf,permeability_LMH_bar:perm,rejection_percent_empirical:rejLog,pore_diameter_nm:diam,classification_en:clsEn,classification_ar:clsAr};
+set("nfJ",fmt(Jnf,1));set("nfPerm",fmt(perm,2));set("nfRej",fmt(rejLog,2));set("nfDiam",fmt(diam,3));
+set("nfClass",lang==="ar"?clsAr:clsEn);
+const nfMsgs=[];
+if(Jnf>1000){W.push("nf_flux_very_high_model_overestimates");nfMsgs.push(lang==="ar"?"ℹ تدفق محسوب مرتفع جداً: نموذج المسام الأسطوانية يبالغ عادة عند مسام كبيرة/طبقة رقيقة — تقدير مرتبة مقدار موسوم.":"ℹ Computed flux is very high: the cylindrical-pore model usually overestimates for large pores/thin layers — a labelled order-of-magnitude estimate.");}
+if(num("nfDP")===0){W.push("nf_zero_deltaP_flux_zero");nfMsgs.push(lang==="ar"?"ℹ ΔP=0: التدفق صفر، والنفاذية محسوبة مباشرة من εr²/(8μτδ) مع تحويل الوحدات.":"ℹ ΔP=0: flux is zero; permeability is computed directly from εr²/(8μτδ) with unit conversions.");}
+warnBox("nfWarn",nfMsgs);
+// 5 ED
+const dTds=num("edFeed")-num("edProd");
+const ndot=num("edQ")*dTds/(MNACL*3600);
+const Ied=FARADAY*ndot/(num("edPairs")*num("edXi")/100);
+const Vstack=num("edPairs")*num("edVpair"),Ped=Vstack*Ied/1000,secEd=Ped/num("edQ");
+const Cbulk=((num("edFeed")+num("edProd"))/2)/MNACL;
+const ilim=FARADAY*num("edD")*1e-9*Cbulk/(num("edDelta")*1e-6*(num("edTm")-num("edTs")));
+const Cout=num("edProd")/MNACL;
+const ilimOut=FARADAY*num("edD")*1e-9*Cout/(num("edDelta")*1e-6*(num("edTm")-num("edTs")));
+const idens=Ied/num("edArea"),ratioEd=idens/ilim*100;
+const ratioEdOut=ilimOut>0?idens/ilimOut*100:null;
+s.ed={product_flow_m3_h:num("edQ"),feed_tds_mg_L:num("edFeed"),product_tds_mg_L:num("edProd"),cell_pairs:num("edPairs"),current_efficiency_percent:num("edXi"),voltage_per_pair_V:num("edVpair"),cell_area_m2:num("edArea"),diffusivity_1e9_m2_s:num("edD"),boundary_layer_um:num("edDelta"),transport_number_membrane:num("edTm"),transport_number_solution:num("edTs"),salt_removed_kg_h:num("edQ")*dTds/1000,current_A:Ied,stack_voltage_V:Vstack,power_kW:Ped,sec_kWh_m3:secEd,current_density_A_m2:idens,limiting_current_density_A_m2_approx:ilim,i_over_ilim_percent:ratioEd,limiting_current_density_outlet_A_m2_approx:ilimOut,i_over_ilim_outlet_percent:ratioEdOut};
+set("edSalt",fmt(num("edQ")*dTds/1000,2));set("edI",fmt(Ied,2));set("edVstack",fmt(Vstack,1));set("edP",fmt(Ped,2));
+set("edSec",fmt(secEd,3));set("edIdens",fmt(idens,1));set("edIlim",fmt(ilim,1));set("edRatio",fmt(ratioEd,1));
+set("edIlimOut",fmt(ilimOut,1));set("edRatioOut",fmt(ratioEdOut,1));
+const edMsgs=[];
+// Warnings use the conservative outlet (product-concentration) limit, not only the mean.
+if(ratioEdOut===null){W.push("ed_outlet_limiting_current_zero");edMsgs.push(lang==="ar"?"⚠ TDS المنتج صفر: التيار الحدي التقريبي عند المخرج صفر، فأي تيار موجب يتجاوزه عند المخرج (النسبة —) — خطر انقسام ماء.":"⚠ Product TDS is zero: the approximate outlet limiting current is zero, so any positive current exceeds it at the outlet (ratio —) — water-splitting risk.");}
+else if(ratioEdOut>100){W.push("ed_above_outlet_limiting_current_approx");edMsgs.push(lang==="ar"?"⚠ كثافة التيار تتجاوز التيار الحدي التقريبي عند المخرج (بتركيز المنتج، الأساس المحافظ): خطر انقسام ماء وتغير pH — خفّض التيار أو ارفع مساحة/تدفق.":"⚠ Current density exceeds the approximate outlet limiting current (at product concentration, the conservative basis): water-splitting and pH-shift risk — lower current or raise area/flow.");}
+else if(ratioEdOut>80){W.push("ed_near_outlet_limiting_current_approx");edMsgs.push(lang==="ar"?"⚠ كثافة التيار فوق 80% من التيار الحدي التقريبي عند المخرج (المحافظ) — هامش ضيق.":"⚠ Current density is above 80% of the approximate outlet limiting current (conservative) — narrow margin.");}
+if(ratioEd>100&&ratioEdOut!==null&&ratioEdOut<=100){W.push("ed_above_mean_limiting_current_approx");edMsgs.push(lang==="ar"?"⚠ كثافة التيار تتجاوز أيضاً التيار الحدي التقريبي بالمتوسط المخفف.":"⚠ Current density also exceeds the mean-diluate approximate limiting current.");}
+if(num("edVpair")>2){W.push("ed_pair_voltage_high");edMsgs.push(lang==="ar"?"ℹ جهد الزوج مرتفع: تحقق من انقسام الماء وحدود الغشاء الحقيقية خارج هذا النموذج.":"ℹ Pair voltage is high: check water splitting and real membrane limits outside this model.");}
+warnBox("edWarn",edMsgs);
+// 6 MED
+const steam=1000/num("medGor"),therm=steam*num("medLambda")/3600;
+const steamTh=steam*num("medQ")/1000,dutyMW=num("medQ")*therm/1000;
+const dTstage=(num("medTtop")-num("medTlast"))/num("medStages");
+const areaMed=num("medStages")*(dutyMW*1000)/(num("medU")*dTstage);
+const specArea=areaMed/(num("medQ")*24);
+s.med={product_flow_m3_h:num("medQ"),GOR:num("medGor"),stages:num("medStages"),top_brine_temp_C:num("medTtop"),last_stage_temp_C:num("medTlast"),U_kW_m2K:num("medU"),latent_heat_kJ_kg:num("medLambda"),steam_kg_m3_approx:steam,thermal_kWh_th_m3:therm,steam_t_h:steamTh,heat_duty_MW_approx:dutyMW,deltaT_per_stage_K_approx:dTstage,total_area_m2_approx:areaMed,specific_area_m2_per_m3_day:specArea};
+set("medSteam",fmt(steam,1));set("medTherm",fmt(therm,2));set("medSteamTh",fmt(steamTh,2));set("medDuty",fmt(dutyMW,2));
+set("medDT",fmt(dTstage,2));set("medArea",fmt(areaMed,0));set("medSpecArea",fmt(specArea,3));
+const medMsgs=[];
+if(dTstage<1.5){W.push("med_low_dt_per_stage");medMsgs.push(lang==="ar"?"⚠ ΔT لكل مرحلة منخفض (<1.5 K): مساحة ضخمة عملياً وحساسية عالية للفقد — تقريب موسوم.":"⚠ ΔT per stage is low (<1.5 K): practically huge area and high loss sensitivity — labelled approximation.");}
+if(num("medTtop")>75){W.push("med_top_temp_scaling_not_modelled");medMsgs.push(lang==="ar"?"ℹ حرارة عليا فوق 75°C: مخاطر ترسيب قشري حقيقية غير ممثلة هنا.":"ℹ Top temperature above 75°C: real scaling risks are not represented here.");}
+if(num("medGor")>num("medStages")){W.push("med_gor_above_stages");medMsgs.push(lang==="ar"?"⚠ GOR أكبر من عدد المراحل: غير معتاد تقريباً في MED — راجع المدخلات.":"⚠ GOR exceeds the number of stages: roughly unusual for MED — check inputs.");}
+else if(num("medGor")<0.5*num("medStages")){W.push("med_gor_much_below_stages");medMsgs.push(lang==="ar"?"⚠ GOR أصغر بكثير من عدد المراحل (أقل من نصفه): كفاءة حرارية ضعيفة جداً لهذا العدد من المراحل — راجع GOR/المراحل.":"⚠ GOR is much smaller than the number of stages (under half): very poor thermal efficiency for that stage count — check GOR/stages.");}
+if(num("medGor")<2||num("medGor")>25){W.push("med_gor_implausible");medMsgs.push(lang==="ar"?"⚠ GOR خارج النطاق المعقول تقريباً لـMED (2–25) — النتائج مرتبة مقدار مشكوك فيها.":"⚠ GOR is outside the roughly plausible MED range (2–25) — results are doubtful order-of-magnitude values.");}
+if(num("medLambda")<1500||num("medLambda")>3000){W.push("med_lambda_implausible");medMsgs.push(lang==="ar"?"⚠ حرارة كامنة λ خارج النطاق المعقول للماء تقريباً (1500–3000 kJ/kg) — راجع المدخل.":"⚠ Latent heat λ is outside the roughly plausible range for water (1500–3000 kJ/kg) — check the input.");}
+if(num("medU")<0.2||num("medU")>10){W.push("med_U_implausible");medMsgs.push(lang==="ar"?"⚠ معامل U خارج النطاق المعقول تقريباً (0.2–10 kW/m²K) — المساحة التقريبية مشكوك فيها.":"⚠ U is outside the roughly plausible range (0.2–10 kW/m²K) — the approximate area is doubtful.");}
+if(num("medTtop")>90||num("medTtop")<35||num("medTlast")<5){W.push("med_temperature_implausible");medMsgs.push(lang==="ar"?"⚠ درجات حرارة MED خارج النطاق المعتاد تقريباً (عليا 35–90°C، أخيرة ≥5°C) — راجع المدخلات.":"⚠ MED temperatures are outside the roughly usual range (top 35–90°C, last ≥5°C) — check inputs.");}
+warnBox("medWarn",medMsgs);
+// 7 Brine
+const seaQ=num("brSeaQ"),seaTds=num("brSeaTds");
+const mix=(Qb*Cb+seaQ*seaTds)/(Qb+seaQ),cfact=Cb/Cf,saltDay=Qb*Cb*24/1e6,dilution=seaQ/Qb;
+s.brine={dilution_seawater_flow_m3_h:seaQ,seawater_tds_mg_L:seaTds,brine_flow_m3_h:Qb,brine_tds_mg_L:Cb,concentration_factor:cfact,mixed_tds_mg_L:mix,salt_discharge_t_day:saltDay,dilution_ratio:dilution};
+set("brQb",fmt(Qb,1));set("brCb",fmt(Cb,0));set("brCF",fmt(cfact,3));set("brMix",fmt(mix,0));
+set("brSalt",fmt(saltDay,1));set("brDilution",fmt(dilution,2));
+const brMsgs=[];
+if(seaTds>0&&mix>seaTds*1.1){W.push("mixed_tds_above_seawater_10pct");brMsgs.push(lang==="ar"?"⚠ TDS بعد الخلط فوق ماء البحر بأكثر من 10% ضمن موازنة الخلط — لا يثبت هذا مطابقة بيئية أو تصريحاً.":"⚠ Mixed TDS is more than 10% above seawater in the mixing balance — this establishes neither environmental compliance nor a permit.");}
+if(seaTds===0&&mix>0){W.push("brine_zero_seawater_tds_mixing");brMsgs.push(lang==="ar"?"⚠ TDS ماء التخفيف صفر (ماء عذب لا بحر): TDS بعد الخلط ما زال "+fmt(mix,0)+" mg/L من المركز وحده، ومقارنة «فوق ماء البحر» لا تنطبق — لا يثبت هذا مطابقة بيئية أو تصريحاً.":"⚠ Dilution-water TDS is zero (fresh water, not seawater): mixed TDS is still "+fmt(mix,0)+" mg/L from the brine alone, and an above-seawater comparison does not apply — this establishes neither environmental compliance nor a permit.");}
+if(seaQ===0){W.push("brine_no_dilution_flow");brMsgs.push(lang==="ar"?"ℹ تدفق تخفيف صفر: TDS بعد الخلط هو Cb نفسه بلا أي تخفيف.":"ℹ Dilution flow is zero: mixed TDS is Cb itself with no dilution.");}
+if(cfact>2.5){W.push("brine_concentration_factor_high");brMsgs.push(lang==="ar"?"ℹ عامل تركيز مرتفع: ترسيب قشري وحدود ذوبان حقيقية غير ممثلة.":"ℹ High concentration factor: real scaling/solubility limits are not represented.");}
+warnBox("brWarn",brMsgs);
+// KPIs
+set("k1",fmt(piF,2));set("k2",fmt(ndp,2));set("k3",fmt(Jw,2));set("k4",fmt(Cp,0));set("k5",fmt(Cb,0));
+set("k6",fmt(area,0));set("k7",fmt(sec,3));set("k8",fmt(thermo,3));set("k9",fmt(cpMod,3));set("k10",fmt(CpImp,0));
+set("k11",fmt(Jfoul,2));set("k12",fmt(decline,1));set("k13",fmt(Jnf,1));set("k14",fmt(rejLog,2));
+set("k15",fmt(Ied,1));set("k16",fmt(secEd,3));set("k17",fmt(steam,0));set("k18",fmt(mix,0));
+if(csvStats){s.csv=csvStats;(csvStats.warnings||[]).forEach(c=>{if(!W.includes(c))W.push(c);});}
+// Plausibility: absurd finite magnitudes / vanishing physical inputs (warning only, legitimate cases keep computing)
+const huge=[];const walkHuge=(pre,o)=>{for(const kk in o){const vv=o[kk];
+if(vv&&typeof vv==="object"&&!Array.isArray(vv))walkHuge(pre+kk+".",vv);
+else if(typeof vv==="number"&&isFinite(vv)&&Math.abs(vv)>1e12)huge.push(pre+kk);}};
+walkHuge("",s);
+const tinyIds=["roA","roPhi","roEtaP","roElemArea","cpK","foRm","foMu","foJt","nfR","nfThick","nfMu","edXi","edVpair","edArea","edD","edDelta","medGor","medU","medLambda"];
+const tiny=tinyIds.filter(id=>{const v=num(id);return v>0&&v<1e-9;});
+const globalMsgs=[];
+if(huge.length){W.push("implausible_huge_result");globalMsgs.push((lang==="ar"?"⚠ نتائج ضخمة غير معقولة فيزيائياً (>10¹²) عند: ":"⚠ Physically implausible huge results (>1e12) at: ")+huge.slice(0,8).join(", ")+(lang==="ar"?" — راجع المدخلات المتطرفة.":" — check the extreme inputs."));}
+if(tiny.length){W.push("implausible_tiny_input");globalMsgs.push((lang==="ar"?"⚠ مدخلات متناهية الصغر غير معقولة فيزيائياً (<10⁻⁹) في: ":"⚠ Physically implausible vanishing inputs (<1e-9) in: ")+tiny.join(", ")+(lang==="ar"?" — النتائج مشكوك فيها.":" — results are doubtful."));}
+const nonfinite=[];const walkNF=(pre,o)=>{for(const kk in o){const vv=o[kk];if(vv&&typeof vv==="object"&&!Array.isArray(vv))walkNF(pre+kk+".",vv);else if(typeof vv==="number"&&!isFinite(vv))nonfinite.push(pre+kk);}};
+walkNF("",s);
+if(nonfinite.length){s.nonfinite=nonfinite;W.push("nonfinite_results");globalMsgs.push((lang==="ar"?"⚠ نتائج غير منتهية (فيض عددي) عند هذه المدخلات المتطرفة: ":"⚠ Non-finite results (numeric overflow) at these extreme inputs: ")+nonfinite.join(", ")+(lang==="ar"?" — تُعرض «—» ويُحظر التصدير.":" — shown as — and export is blocked."));}
+$("globalWarn").textContent=globalMsgs.join(" ");
+state=s;
+drawDash();
+}
+function setupCanvas(cv){const r=cv.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,1.5);const W=Math.max(1,r.width||cv.clientWidth||300),H=cv.clientHeight||260;const pw=Math.round(W*dpr),ph=Math.round(H*dpr);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph;}const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);return{ctx,W,H};}
+function axes(ctx,W,H,xlab,ylab,xTicks,yTicks){ctx.strokeStyle="rgba(125,211,252,.45)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(52,14);ctx.lineTo(52,H-36);ctx.lineTo(W-14,H-36);ctx.stroke();ctx.fillStyle="#a9bedd";
+(xTicks||[]).forEach(t=>{const x=52+(W-72)*t.f;ctx.strokeStyle="rgba(125,211,252,.18)";ctx.beginPath();ctx.moveTo(x,14);ctx.lineTo(x,H-36);ctx.stroke();ctx.font="11px system-ui";const lab=fitText(ctx,t.label,Math.max(24,(W-72)/3),11);const half=ctx.measureText?ctx.measureText(lab).width/2:20;ctx.textAlign="center";ctx.fillText(lab,Math.min(Math.max(x,half+2),Math.max(half+2,W-half-2)),H-22);});
+(yTicks||[]).forEach(t=>{const y=14+(H-50)*(1-t.f);ctx.strokeStyle="rgba(125,211,252,.18)";ctx.beginPath();ctx.moveTo(52,y);ctx.lineTo(W-14,y);ctx.stroke();const lab=fitText(ctx,t.label,46,11);ctx.textAlign="right";ctx.fillText(lab,48,y+4);});
+ctx.textAlign="center";ctx.fillText(fitText(ctx,xlab,Math.max(40,W-16),12),W/2,H-8);ctx.save();ctx.translate(15,H/2);ctx.rotate(-Math.PI/2);ctx.fillText(fitText(ctx,ylab,Math.max(40,H-44),12),0,0);ctx.restore();}
+function tickSet(min,max){return[0,.5,1].map(f=>({f,label:fmt(min+(max-min)*f,Math.abs(max-min)>=100?0:1)}));}
+function fitText(ctx,text,maxW,base){let fs=base||12;ctx.font="bold "+fs+"px system-ui";if(!ctx.measureText)return text;while(ctx.measureText(text).width>maxW&&fs>7){fs-=0.5;ctx.font="bold "+fs+"px system-ui";}
+if(ctx.measureText(text).width>maxW){let t=text;while(t.length>1&&ctx.measureText(t+"…").width>maxW)t=t.slice(0,-1);return t+"…";}return text;}
+function drawCaption(ctx,text,W,y){ctx.textAlign="left";const maxW=Math.max(40,W-66);
+ctx.font="bold 11px system-ui";
+if(!ctx.measureText||ctx.measureText(text).width<=maxW){ctx.fillText(fitText(ctx,text,maxW,12),56,y);return;}
+const segs=text.split(" · ");let line1="",rest="";
+segs.forEach(seg=>{const cand=line1?line1+" · "+seg:seg;ctx.font="bold 11px system-ui";
+if(!rest&&ctx.measureText(cand).width<=maxW)line1=cand;else rest=rest?rest+" · "+seg:seg;});
+if(!line1){line1=fitText(ctx,text,maxW,11);rest="";}
+ctx.font="bold 11px system-ui";ctx.fillText(fitText(ctx,line1,maxW,11),56,y);
+if(rest)ctx.fillText(fitText(ctx,rest,maxW,11),56,y+15);}
+function drawDash(){const cv=$("dashChart");if(!cv||!state.ro)return;const{ctx,W,H}=setupCanvas(cv);ctx.clearRect(0,0,W,H);
+const pts=[];let yMax=0;
+for(let i=0;i<=98;i++){const Rp=1+i;const j=roFluxAt(Rp/100);pts.push([Rp,j]);if(j!==null&&isFinite(j)&&j>yMax)yMax=j;}
+const Rc=num("roR"),Jc=state.ro.flux_Jw_LMH;
+if(yMax<=0){axes(ctx,W,H,W<380?(lang==="ar"?"الاسترجاع R (%) · 1–99%":"Recovery R (%) · 1–99%"):(lang==="ar"?"الاسترجاع R (%) — نطاق المنحنى 1–99%":"Recovery R (%) — curve range 1–99%"),"Jw (LMH)",
+[1,25,50,75,99].map(v=>({f:(v-1)/98,label:String(v)})),tickSet(0,1));
+ctx.fillStyle="#fca5a5";ctx.textAlign="left";
+const msg=(Jc!==null&&isFinite(Jc))
+?(lang==="ar"?"لا تدفق موجب داخل نطاق المنحنى 1–99% (NDP≤0 هناك)، لكن تدفقك الحالي عند R="+fmt(Rc,1)+"% موجب: Jw="+fmt(Jc,2)+" LMH":"No positive flux inside the 1–99% curve range (NDP≤0 there), but your current flux at R="+fmt(Rc,1)+"% is positive: Jw="+fmt(Jc,2)+" LMH")
+:(lang==="ar"?"NDP≤0 عبر نطاق المنحنى 1–99% — لا تدفق موجب":"NDP≤0 across the 1–99% curve range — no positive flux");
+drawCaption(ctx,msg,W,30);return;}
+yMax*=1.12;
+axes(ctx,W,H,W<380?(lang==="ar"?"الاسترجاع R (%) · 1–99%":"Recovery R (%) · 1–99%"):(lang==="ar"?"الاسترجاع R (%) — نطاق المنحنى 1–99%":"Recovery R (%) — curve range 1–99%"),"Jw (LMH)",
+[1,25,50,75,99].map(v=>({f:(v-1)/98,label:String(v)})),tickSet(0,yMax));
+const X=rp=>52+(W-72)*(rp-1)/98,Y=j=>14+(H-50)*(1-j/yMax);
+const grad=ctx.createLinearGradient(52,0,W-14,0);grad.addColorStop(0,"#a78bfa");grad.addColorStop(.5,"#7dd3fc");grad.addColorStop(1,"#34d399");
+ctx.strokeStyle=grad;ctx.lineWidth=2.6;ctx.beginPath();let started=false;
+pts.forEach(p=>{if(p[1]===null||!isFinite(p[1])){started=false;return;}const x=X(p[0]),y=Y(p[1]);if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);});
+ctx.stroke();
+let clamped=false;
+if(Jc!==null&&isFinite(Jc)){const RcPlot=Math.min(99,Math.max(1,Rc));clamped=RcPlot!==Rc;
+ctx.strokeStyle="rgba(251,191,36,.55)";ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(X(RcPlot),14);ctx.lineTo(X(RcPlot),H-36);ctx.stroke();ctx.setLineDash([]);
+ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(X(RcPlot),Y(Math.min(Jc,yMax)),6,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.stroke();}
+ctx.fillStyle="#eef6ff";ctx.textAlign="left";
+let cap="R="+fmt(Rc,1)+"% · Jw="+fmt(Jc,2)+" LMH · NDP="+fmt(state.ro.ndp_bar,2)+" bar · SEC="+fmt(state.ro.sec_net_kWh_m3,3)+" kWh/m³";
+if(clamped)cap+=lang==="ar"?" · ⚠ علامة R مقيّدة عند حافة نطاق المنحنى 1–99%":" · ⚠ R marker clamped to the 1–99% curve-range edge";
+drawCaption(ctx,cap,W,26);}
+
+// ---- Strict CSV: time_h,flux_lmh | time_h,tmp_bar ----
+const NUM_RE=/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/;
+const SYNTHETIC=[[0,25],[10,24.02],[20,23.08],[30,22.17],[40,21.3],[50,20.47],[60,19.67],[70,18.89],[80,18.15],[90,17.44],[100,16.76]];
+const SAMPLE_TEXT="time_h,flux_lmh\n"+SYNTHETIC.map(p=>p[0]+","+p[1]).join("\n");
+const CSV_MAX_CHARS=5*1024*1024;
+function truncTxt(v,n){const t=String(v);return t.length>(n||120)?t.slice(0,n||120)+"…[truncated]":t;}
+function biErr(ar,en){const e=new Error(en);e.ar=ar;e.en=en;return e;}
+function parseCSV(text){
+const raw=text.replace(/^\uFEFF/,"");
+const lines=raw.split(/\r\n|\r|\n/);
+let start=0;while(start<lines.length&&lines[start].trim()==="")start++;
+if(start>=lines.length)throw biErr("الملف فارغ: لا عنوان ولا بيانات.","Empty input: no header or data.");
+const header=lines[start].trim();
+let kind=null;
+if(header==="time_h,flux_lmh")kind="flux_lmh";else if(header==="time_h,tmp_bar")kind="tmp_bar";
+else throw biErr("عنوان خاطئ: المطلوب بالضبط time_h,flux_lmh أو time_h,tmp_bar في السطر "+(start+1)+"، وُجد: "+truncTxt(JSON.stringify(header)),
+"Wrong header: exactly time_h,flux_lmh or time_h,tmp_bar is required on line "+(start+1)+"; found: "+truncTxt(JSON.stringify(header)));
+const pts=[];let prevT=null;
+for(let i=start+1;i<lines.length;i++){
+const line=lines[i];if(line.trim()==="")continue;
+if(line.includes('"'))throw biErr("السطر "+(i+1)+" يحتوي اقتباساً — الاقتباس غير مدعوم/مشوّه ومرفوض بلا تطبيع: "+truncTxt(JSON.stringify(line)),
+"Line "+(i+1)+" contains a quote — quoting is unsupported/malformed and rejected without normalization: "+truncTxt(JSON.stringify(line)));
+const cells=line.split(",");
+if(cells.length!==2)throw biErr("السطر "+(i+1)+" يجب أن يحتوي خليتين بالضبط (وجد "+cells.length+") — مرفوض بلا تطبيع: "+truncTxt(JSON.stringify(line)),
+"Line "+(i+1)+" must contain exactly two cells (found "+cells.length+") — rejected without normalization: "+truncTxt(JSON.stringify(line)));
+const cs=cells.map(c=>c.trim());
+for(let j=0;j<2;j++){const cell=cs[j];
+if(!NUM_RE.test(cell))throw biErr("السطر "+(i+1)+" قيمة غير رقمية عشرية صالحة (NaN/Infinity/نص مرفوضة): "+truncTxt(JSON.stringify(cell)),
+"Line "+(i+1)+" is not a valid decimal number (NaN/Infinity/text rejected): "+truncTxt(JSON.stringify(cell)));
+const v=Number(cell);
+if(!isFinite(v))throw biErr("السطر "+(i+1)+" قيمة غير منتهية (فيض) — مرفوضة: "+truncTxt(JSON.stringify(cell)),
+"Line "+(i+1)+" is non-finite (overflow) — rejected: "+truncTxt(JSON.stringify(cell)));
+// underflow only when the mantissa is non-zero (0e999 is exactly zero, not underflow)
+const mantissa=cell.split(/[eE]/)[0];
+if(v===0&&/[1-9]/.test(mantissa))throw biErr("السطر "+(i+1)+" قيمة تنهار لصفر (underflow مثل 1e-999) — مرفوضة بلا تطبيع: "+truncTxt(JSON.stringify(cell)),
+"Line "+(i+1)+" underflows to zero (e.g. 1e-999) — rejected without normalization: "+truncTxt(JSON.stringify(cell)));}
+const t=Number(cs[0]),v=Number(cs[1]);
+if(t<0||t>1e6)throw biErr("السطر "+(i+1)+" زمن خارج النطاق [0, 1000000] h — مرفوض: "+truncTxt(JSON.stringify(cs[0])),
+"Line "+(i+1)+" time outside [0, 1000000] h — rejected: "+truncTxt(JSON.stringify(cs[0])));
+const vmax=kind==="flux_lmh"?1e6:1000;
+if(v<=0||v>vmax)throw biErr("السطر "+(i+1)+" قيمة يجب أن تكون موجبة و≤"+vmax+" — مرفوضة: "+truncTxt(JSON.stringify(cs[1])),
+"Line "+(i+1)+" value must be positive and ≤"+vmax+" — rejected: "+truncTxt(JSON.stringify(cs[1])));
+if(prevT!==null&&t===prevT)throw biErr("السطر "+(i+1)+" زمن مكرر — مرفوض بلا تطبيع.","Line "+(i+1)+" duplicate time — rejected without normalization.");
+if(prevT!==null&&t<prevT)throw biErr("السطر "+(i+1)+" زمن غير متزايد — مرفوض بلا فرز صامت.","Line "+(i+1)+" non-increasing time — rejected without silent sorting.");
+prevT=t;pts.push([t,v]);
+if(pts.length>10000)throw biErr("صفوف كثيرة جداً (الحد 10000 صف) — قسّم الملف.","Too many rows (limit 10,000) — split the file.");}
+if(pts.length<3)throw biErr("يلزم 3 صفوف بيانات على الأقل لملاءمة أُسية وR².","At least three data rows are required for an exponential fit and R².");
+return{kind,pts};}
+function renderCsvStatus(){
+const st=$("csvStatus");if(!st)return;st.innerHTML="";
+const ct=$("csvText");if(ct){if(csvErrorMsg)ct.setAttribute("aria-invalid","true");else ct.removeAttribute("aria-invalid");}
+document.querySelectorAll(".csUnit").forEach(el=>{el.textContent=csvStats?csvStats.unit:(lang==="ar"?"LMH أو bar":"LMH or bar");});
+if(csvStats){const ok=document.createElement("div");ok.className="ok";
+ok.textContent=(csvSynthetic?(lang==="ar"?"✓ عيّنة اصطناعية موسومة (ليست قياساً حقيقياً) — حُلّلت ":"✓ Labelled synthetic sample (not a real measurement) — analyzed "):(lang==="ar"?"✓ حُلّلت بياناتك: ":"✓ Your data analyzed: "))+csvStats.n+(lang==="ar"?" صفاً ("+csvStats.kind+").":" rows ("+csvStats.kind+").");
+st.appendChild(ok);
+const warns=csvStats.warnings||[];
+if(warns.length){const w=document.createElement("div");w.className="warn";w.setAttribute("role","alert");
+const parts=[];
+if(warns.includes("csv_k_non_positive"))parts.push(lang==="ar"?"⚠ k≤0: لا اضمحلال/نمو أُسي بهذا الاتجاه — نصف العمر/التضاعف غير معرّف (—).":"⚠ k≤0: no exponential decay/growth in this direction — half-life/doubling undefined (—).");
+if(warns.includes("csv_fit_nonfinite"))parts.push(lang==="ar"?"⚠ ملاءمة غير مكتملة جزئياً (RMSE/R² أو نصف عمر غير منتهٍ/غير معرّف ويُعرض —) — ليست ملاءمة نظيفة.":"⚠ Partly incomplete fit (RMSE/R² or half-life non-finite/undefined, shown as —) — not a clean fit.");
+if(warns.includes("csv_chart_scale_clipped"))parts.push(lang==="ar"?"⚠ مقياس الرسم مقصوص موثّقاً: قيمة شاذة/ملاءمة متطرفة كانت ستسحق الرسم، فالنقاط فوق الحد مرسومة عند الحافة العليا.":"⚠ Chart scale is documented-clipped: an outlier/extreme fit would crush the chart, so points above the cap are drawn at the top edge.");
+w.textContent=parts.join(" ");st.appendChild(w);}
+return;}
+if(csvErrorMsg){const e=document.createElement("div");e.className="err";
+e.textContent="✕ "+truncTxt(lang==="ar"?csvErrorMsg.ar:csvErrorMsg.en,600);st.appendChild(e);return;}
+if(csvEdited){const d=document.createElement("div");d.className="err";
+d.textContent=lang==="ar"?"⚠ عُدّل النص بعد التحليل — أُلغي الإحصاء السابق، اضغط «حلّل CSV» من جديد.":"⚠ Text edited after analysis — previous fit invalidated; press Analyze CSV again.";
+st.appendChild(d);}}
+function invalidateCSV(msgAr,msgEn,logIt){
+clearExpStatus();
+csvStats=null;csvSynthetic=false;csvPoints=null;csvError=true;csvEdited=false;
+csvErrorMsg={ar:msgAr,en:msgEn};
+["csN","csJ0","csK","csHalf","csRmse","csR2","csFirstLast","csChange"].forEach(id=>set(id,"—"));
+renderCsvStatus();
+const cv=$("csvChart");if(cv){const o=setupCanvas(cv);o.ctx.clearRect(0,0,o.W,o.H);}
+if(logIt)logEvent(truncTxt(msgAr,300),truncTxt(msgEn,300));
+compute();}
+function analyzeCSV(synthetic){
+const text=$("csvText").value;
+try{
+if(text.length>CSV_MAX_CHARS)throw biErr("نص CSV الملصق أكبر من 5 MB — قسّمه (الحد 10000 صف أيضاً).","Pasted CSV text is larger than 5 MB — split it (10,000-row limit also applies).");
+const{kind,pts}=parseCSV(text);
+// Synthetic tag by parsed points, not raw text: CRLF/BOM/trailing blank lines/25.0 formatting still match.
+const isSynthetic=kind==="flux_lmh"&&pts.length===SYNTHETIC.length&&pts.every((p,i)=>p[0]===SYNTHETIC[i][0]&&p[1]===SYNTHETIC[i][1]);
+const n=pts.length,unit=kind==="flux_lmh"?"LMH":"bar";
+const mt=pts.reduce((a,p)=>a+p[0],0)/n,my=pts.reduce((a,p)=>a+Math.log(p[1]),0)/n;
+let sxy=0,sxx=0;pts.forEach(p=>{sxy+=(p[0]-mt)*(Math.log(p[1])-my);sxx+=(p[0]-mt)*(p[0]-mt);});
+if(!(sxx>0)||!isFinite(sxy))throw biErr("تعذّرت الملاءمة عددياً لهذه البيانات.","Fit is numerically impossible for this data.");
+const slope=sxy/sxx,intercept=my-slope*mt;
+const fitted0=Math.exp(intercept);
+if(!isFinite(fitted0)||fitted0<=0)throw biErr("قيمة ابتدائية ملائمة غير منتهية — بيانات متطرفة مرفوضة للملاءمة.","Fitted initial value is non-finite — extreme data rejected for fitting.");
+const kk=kind==="flux_lmh"?-slope:slope;
+let half=kk>0?Math.LN2/kk:null;
+let ssr=0,sst=0;const mv=pts.reduce((a,p)=>a+p[1],0)/n;
+pts.forEach(p=>{const pred=fitted0*Math.exp(slope*p[0]);ssr+=(p[1]-pred)*(p[1]-pred);sst+=(p[1]-mv)*(p[1]-mv);});
+const rmse=Math.sqrt(ssr/n);let r2=sst>0?1-ssr/sst:null;
+let change=(pts[n-1][1]/pts[0][1]-1)*100;
+const fitWarnings=[];
+if(kk<=0)fitWarnings.push("csv_k_non_positive");
+if(half!==null&&!isFinite(half)){half=null;fitWarnings.push("csv_fit_nonfinite");}
+if(!isFinite(rmse)||r2===null||!isFinite(r2))fitWarnings.push("csv_fit_nonfinite");
+if(r2!==null&&!isFinite(r2))r2=null;
+if(!isFinite(change)){change=null;if(!fitWarnings.includes("csv_fit_nonfinite"))fitWarnings.push("csv_fit_nonfinite");}
+// documented chart-scale clipping for outliers / extreme fits
+const vals=pts.map(p=>p[1]).slice().sort((a,b)=>a-b);
+const med=vals[Math.floor(vals.length/2)];
+const desired=Math.max(vals[vals.length-1],fitted0*Math.exp(slope*pts[0][0]),fitted0*Math.exp(slope*pts[n-1][0]));
+if(med>0&&(!isFinite(desired)||desired>8*med))fitWarnings.push("csv_chart_scale_clipped");
+csvStats={synthetic:isSynthetic,source:isSynthetic?"labelled synthetic sample (not a measurement)":"user-supplied CSV",kind,n,unit,fitted_initial:fitted0,k_per_h:kk,half_or_doubling_h:half,rmse,r2,first:pts[0][1],last:pts[n-1][1],change_percent:change,time_first_h:pts[0][0],time_last_h:pts[n-1][0],warnings:fitWarnings};
+csvSynthetic=isSynthetic;csvPoints=pts;csvSnapshot=text;csvError=false;csvEdited=false;csvErrorMsg=null;
+set("csN",String(n));set("csJ0",fmt(fitted0,3));set("csK",fmt(kk,6));set("csHalf",fmt(half,1));
+set("csRmse",fmt(rmse,4));set("csR2",fmt(r2,5));set("csFirstLast",fmt(pts[0][1],2)+" / "+fmt(pts[n-1][1],2));
+set("csChange",fmt(change,1));
+renderCsvStatus();drawCsvChart();compute();
+logEvent("حُلّل CSV "+kind+": n="+n+"، k="+fmt(kk,6)+" /h"+(isSynthetic?" (عيّنة اصطناعية موسومة)":""),kind+" CSV analyzed: n="+n+", k="+fmt(kk,6)+" /h"+(isSynthetic?" (labelled synthetic sample)":""));
+}catch(err){
+csvSnapshot=text;
+invalidateCSV(err.ar||err.message,err.en||err.message,false);
+logEvent("رُفض CSV: "+truncTxt(err.ar||err.message,300),"CSV rejected: "+truncTxt(err.en||err.message,300));}}
+function drawCsvChart(){const cv=$("csvChart");if(!cv||!csvPoints||!csvStats)return;const{ctx,W,H}=setupCanvas(cv);ctx.clearRect(0,0,W,H);
+const unit=csvStats.unit;
+const tMin=csvPoints[0][0],tMax=csvPoints[csvPoints.length-1][0];
+const slope=csvStats.kind==="flux_lmh"?-csvStats.k_per_h:csvStats.k_per_h;
+const fitAt=t=>csvStats.fitted_initial*Math.exp(slope*t);
+let vDataMax=0;csvPoints.forEach(p=>{if(p[1]>vDataMax)vDataMax=p[1];});
+const vals=csvPoints.map(p=>p[1]).slice().sort((a,b)=>a-b);
+const med=vals[Math.floor(vals.length/2)];
+let desired=Math.max(vDataMax,fitAt(tMin),fitAt(tMax));
+let clipped=false,yMax;
+if(med>0&&(!isFinite(desired)||desired>8*med)){yMax=8*med*1.12;clipped=true;}
+else yMax=desired*1.12;
+if(!(yMax>0)||!isFinite(yMax))yMax=1;
+axes(ctx,W,H,lang==="ar"?"الزمن t (h)":"Time t (h)",(csvStats.kind==="flux_lmh"?"J (LMH)":"TMP (bar)"),
+tickSet(tMin,tMax),tickSet(0,yMax));
+const X=t=>52+(W-72)*(tMax>tMin?(t-tMin)/(tMax-tMin):0);
+const Y=v=>14+(H-50)*(1-Math.min(Math.max(v,0),yMax)/yMax);
+ctx.strokeStyle="#34d399";ctx.lineWidth=2.6;ctx.beginPath();
+for(let i=0;i<=80;i++){const t=tMin+(tMax-tMin)*i/80;const x=X(t),y=Y(fitAt(t));i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+ctx.stroke();
+ctx.fillStyle="#fbbf24";csvPoints.forEach(p=>{ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),4,0,7);ctx.fill();});
+ctx.fillStyle="#eef6ff";ctx.textAlign="left";
+let cap=(csvSynthetic?(lang==="ar"?"اصطناعية موسومة · ":"Synthetic · "):"")+"n="+csvStats.n+" · "+(csvStats.kind==="flux_lmh"?"J0=":"TMP0=")+fmt(csvStats.fitted_initial,2)+" "+unit+" · k="+fmt(csvStats.k_per_h,6)+" /h · R²="+fmt(csvStats.r2,4);
+if(clipped)cap+=lang==="ar"?" · ⚠ مقياس مقصوص عند "+fmt(yMax,1)+" "+unit:" · ⚠ scale clipped at "+fmt(yMax,1)+" "+unit;
+drawCaption(ctx,cap,W,26);}
+function loadSample(){clearExpStatus();$("csvText").value=SAMPLE_TEXT;analyzeCSV(true);
+document.getElementById("csv").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}
+// ---- Export with unit + source + valid ----
+const SOURCES={
+ro:"user inputs + labelled educational model (NaCl-equiv. van't Hoff approx.; observed-rejection Cp approx.; mass balance for Cb, exact only within those approximations)",
+cp:"live section-1 Jw/Cfb + user k,B; coupled film-theory approx. ((Cw-Cp)/(Cfb-Cp)=exp(Jw/k), Cp=B*Cw/(Jw+B))",
+fouling:"live section-1 NDP + user resistances; series-resistance model, labelled linear Rf growth",
+nf:"user inputs; Hagen-Poiseuille cylindrical-pore approx. + empirical logistic rejection (labelled)",
+ed:"user inputs; NaCl-equiv. Faraday balance + labelled approx. limiting current (mean and conservative outlet)",
+med:"user inputs; simplified labelled MED estimate (GOR input, very approx. area)",
+brine:"live section-1 Qb/Cb + user dilution; mixing mass balance (exact only within section-1 approximations)",
+csv:"see csv.source (user-supplied CSV or labelled synthetic sample); log-linear least-squares fit"};
+const UNITS={valid:"boolean",feed_tds_mg_L:"mg/L",recovery_percent:"%",feed_pressure_bar:"bar",permeate_pressure_bar:"bar",permeability_A_LMH_bar:"LMH/bar",observed_rejection_percent:"%",pressure_drop_bar:"bar",pump_efficiency_percent:"%",erd_efficiency_percent:"%",product_flow_m3_h:"m3/h",temperature_C:"degC",osmotic_coefficient_phi:"dimensionless",element_area_m2:"m2",pi_feed_bar_approx:"bar",permeate_tds_mg_L_approx:"mg/L",brine_tds_mg_L:"mg/L",logmean_tds_mg_L:"mg/L",pi_logmean_bar_approx:"bar",ndp_bar:"bar",flux_Jw_LMH:"LMH",membrane_area_m2:"m2",elements_ceil:"count",feed_flow_m3_h:"m3/h",brine_flow_m3_h:"m3/h",pump_power_kW:"kW",erd_recovered_kW:"kW",sec_net_kWh_m3:"kWh/m3",sec_thermo_min_kWh_m3_approx:"kWh/m3",max_osmotic_recovery_percent_approx:"%",
+k_LMH:"LMH",B_LMH:"LMH",Jw_used_LMH:"LMH",Cfb_used_mg_L:"mg/L",cp_modulus:"dimensionless",wall_tds_mg_L:"mg/L",wall_to_Cfb_ratio:"dimensionless",permeate_tds_implicit_mg_L:"mg/L",intrinsic_rejection_percent:"%",observed_rejection_vs_Cfb_percent:"%",
+Rm_1e14_per_m:"1e14/m",Rf_1e14_per_m:"1e14/m",viscosity_mPa_s:"mPa.s",target_flux_LMH:"LMH",cleaning_efficiency_percent:"%",Rf_growth_1e12_per_m_day:"1e12/(m.day)",ndp_limit_bar:"bar",flux_fouled_LMH:"LMH",flux_clean_LMH:"LMH",flux_decline_percent:"%",ndp_required_bar:"bar",feed_pressure_approx_bar:"bar",flux_after_cleaning_LMH:"LMH",lost_flux_recovery_percent:"%",days_to_ndp_limit_linear_approx:"day",
+pore_radius_nm:"nm",porosity_percent:"%",thickness_um:"um",tortuosity:"dimensionless",deltaP_bar:"bar",solute_MW_Da:"Da",MWCO_Da:"Da",logistic_steepness:"dimensionless",flux_LMH_approx:"LMH",permeability_LMH_bar:"LMH/bar",rejection_percent_empirical:"%",pore_diameter_nm:"nm",classification_en:"text",classification_ar:"text",
+feed_tds_mg_L:"mg/L",product_tds_mg_L:"mg/L",cell_pairs:"count",current_efficiency_percent:"%",voltage_per_pair_V:"V",cell_area_m2:"m2",diffusivity_1e9_m2_s:"1e-9 m2/s",boundary_layer_um:"um",transport_number_membrane:"dimensionless",transport_number_solution:"dimensionless",salt_removed_kg_h:"kg/h",current_A:"A",stack_voltage_V:"V",power_kW:"kW",sec_kWh_m3:"kWh/m3",current_density_A_m2:"A/m2",limiting_current_density_A_m2_approx:"A/m2",i_over_ilim_percent:"%",limiting_current_density_outlet_A_m2_approx:"A/m2",i_over_ilim_outlet_percent:"%",
+GOR:"dimensionless",stages:"count",top_brine_temp_C:"degC",last_stage_temp_C:"degC",U_kW_m2K:"kW/(m2.K)",latent_heat_kJ_kg:"kJ/kg",steam_kg_m3_approx:"kg/m3",thermal_kWh_th_m3:"kWh_th/m3",steam_t_h:"t/h",heat_duty_MW_approx:"MW",deltaT_per_stage_K_approx:"K",total_area_m2_approx:"m2",specific_area_m2_per_m3_day:"m2/(m3/day)",
+dilution_seawater_flow_m3_h:"m3/h",seawater_tds_mg_L:"mg/L",concentration_factor:"dimensionless",mixed_tds_mg_L:"mg/L",salt_discharge_t_day:"t/day",dilution_ratio:"dimensionless",
+synthetic:"boolean",source:"text",kind:"text",n:"count",unit:"text",fitted_initial:"LMH or bar (see csv.unit)",k_per_h:"1/h",half_or_doubling_h:"h",rmse:"LMH or bar (see csv.unit)",r2:"dimensionless",first:"LMH or bar (see csv.unit)",last:"LMH or bar (see csv.unit)",change_percent:"%",time_first_h:"h",time_last_h:"h",warnings:"text codes"};
+function flatRows(){const rows=[];
+const walk=(prefix,obj,section)=>{for(const k in obj){const v=obj[k];
+if(v&&typeof v==="object"&&!Array.isArray(v))walk(prefix+k+".",v,k);
+else rows.push([prefix+k,v,UNITS[k]||"dimensionless",section&&SOURCES[section]?SOURCES[section]:"LAB 47 computed state"]);}};
+walk("",state,null);return rows;}
+function sanitizeCSV(v){if(typeof v==="number")return isFinite(v)?String(v):"";if(typeof v==="boolean")return String(v);let s=String(v);
+if(/^\s*[=+@\t\r]/.test(s)||/^\s*-[0-9.]/.test(s))s="'"+s; // formula injection; a lone "-" unit is not a formula
+if(/[",\n\r]/.test(s))s='"'+s.replace(/"/g,'""')+'"';return s;}
+function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);}
+function renderExpStatus(){const el=$("expStatus");if(!el)return;
+if(!expMsg){el.textContent="";el.className="ok";return;}
+el.textContent=lang==="ar"?expMsg.ar:expMsg.en;el.className=expMsg.ok?"ok":"err";}
+function clearExpStatus(){if(expMsg){expMsg=null;renderExpStatus();}}
+function exportBlocked(){compute();if(state.valid===false||state.nonfinite){
+expMsg={ok:false,ar:"⚠ أصلح المدخلات غير الصالحة/النتائج غير المنتهية قبل التصدير (valid=false).",en:"⚠ Fix invalid inputs / non-finite results before exporting (valid=false)."};
+renderExpStatus();return true;}return false;}
+function exportCSV(){if(exportBlocked())return;
+const lines=["key,value,unit,source"];
+flatRows().forEach(r=>lines.push([sanitizeCSV(r[0]),sanitizeCSV(r[1]===null?"":(Array.isArray(r[1])?r[1].join(";"):r[1])),sanitizeCSV(r[2]),sanitizeCSV(r[3])].join(",")));
+lines.push(["lab",sanitizeCSV("LAB 47 Desalination & Membrane Engineering Lab"),"text","project"].join(","));
+lines.push(["developer",sanitizeCSV("Developer Mortada / المطور مرتضى"),"text","project"].join(","));
+lines.push(["exported_at",sanitizeCSV(new Date().toISOString()),"ISO8601","browser clock"].join(","));
+lines.push(["note",sanitizeCSV("Educational simplified labelled models; TDS as NaCl-equivalent; not plant design/safety/code compliance; csv.synthetic=true means labelled synthetic sample, not a measurement."),"text","project"].join(","));
+download("lab-desalination-membrane-results.csv","\uFEFF"+lines.join("\n"),"text/csv;charset=utf-8");
+expMsg={ok:true,ar:"✓ نُزّل CSV بالنتائج الحالية (وحدة ومصدر وvalid).",en:"✓ CSV of current results downloaded (unit, source and valid)."};renderExpStatus();
+logEvent("صُدّرت النتائج CSV","Results exported as CSV");}
+function exportJSON(){if(exportBlocked())return;
+const payload={lab:"LAB 47 — Desalination & Membrane Engineering Lab",developer:"Developer Mortada / المطور مرتضى",exported_at:new Date().toISOString(),valid:true,source:"LAB 47 user inputs + labelled educational models; csv.source flags user data vs labelled synthetic sample",note:"Educational simplified labelled models; TDS as NaCl-equivalent; not plant design, safety, or code compliance.",units:UNITS,sources:SOURCES,results:state};
+download("lab-desalination-membrane-results.json",JSON.stringify(payload,null,2),"application/json");
+expMsg={ok:true,ar:"✓ نُزّل JSON بالنتائج الحالية (وحدة ومصدر وvalid).",en:"✓ JSON of current results downloaded (unit, source and valid)."};renderExpStatus();
+logEvent("صُدّرت النتائج JSON","Results exported as JSON");}
+// ---- i18n ----
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-ar]").forEach(el=>{el.textContent=lang==="ar"?el.dataset.ar:el.dataset.en;});
+$("langBtn").textContent=lang==="ar"?"English":"العربية";
+$("sabInput").placeholder=lang==="ar"?"اسأل صابونة AI…":"Ask Sabouna AI…";
+$("sabInput").setAttribute("aria-label",lang==="ar"?"اسأل صابونة AI":"Ask Sabouna AI");
+$("sabTitle").textContent=lang==="ar"?"صابونة AI":"Sabouna AI";
+$("sabPanel").setAttribute("aria-label",lang==="ar"?"صابونة AI":"Sabouna AI");
+$("sabClose").setAttribute("aria-label",lang==="ar"?"إغلاق":"Close");
+$("sabBtn").setAttribute("aria-label",lang==="ar"?"صابونة AI — مساعدة المختبر":"Sabouna AI assistant");
+const nav=document.querySelector(".nav");if(nav)nav.setAttribute("aria-label",lang==="ar"?"تنقّل المختبر":"Lab navigation");
+$("heroScene").setAttribute("aria-label",lang==="ar"?"مشهد متحرك لغشاء تحلية: قناة تغذية بأيونات ملح، غشاء، وماء منتج":"Animated desalination membrane scene: feed channel with salt ions, membrane, and permeate water");
+$("dashChart").setAttribute("aria-label",lang==="ar"?"رسم تدفق ماء RO مقابل الاسترجاع على نطاق 1–99%":"RO water flux versus recovery chart, 1–99% range");
+$("csvChart").setAttribute("aria-label",lang==="ar"?"رسم تدفق أو TMP مقابل الزمن مع ملاءمة أُسية":"Flux or TMP versus time with exponential fit chart");
+$("csvFile").setAttribute("aria-label",lang==="ar"?"ارفع ملف CSV":"Upload CSV file");
+document.title=lang==="ar"?"LAB 47 — مختبر هندسة تحلية المياه والأغشية | Desalination & Membrane Engineering Lab":"LAB 47 — Desalination & Membrane Engineering Lab | مختبر هندسة تحلية المياه والأغشية";
+renderChips();renderLog();compute();renderExpStatus();
+// Re-render CSV status in the new language only — never re-analyze (no duplicate log, k≤0 warning kept).
+renderCsvStatus();if(csvStats&&csvPoints)drawCsvChart();
+if(reduced)drawHero(0);}
+
+// ---- Hero animation v2 (single rAF, DPR capped, pauses hidden, reduced-motion static) ----
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hero=$("heroScene");const drops=[];
+for(let i=0;i<70;i++)drops.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,s:.0004+Math.random()*.0012,ph:Math.random()*7,hue:[160,199,262][i%3]});
+const salt=[];for(let i=0;i<26;i++)salt.push({x:Math.random(),y:Math.random(),ph:Math.random()*7,sp:.5+Math.random()});
+const perm=[];for(let i=0;i<22;i++)perm.push({x:Math.random(),y:Math.random(),ph:Math.random()*7,sp:.6+Math.random()});
+function drawHero(t){const r=hero.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,1.5);
+const W=Math.max(1,r.width||hero.clientWidth||300),H=hero.clientHeight||300;
+const pw=Math.round(W*dpr),ph=Math.round(H*dpr);if(hero.width!==pw||hero.height!==ph){hero.width=pw;hero.height=ph;}
+const ctx=hero.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+const tt=reduced?1200:t;
+const mx=W*0.52,mw=Math.max(16,W*0.035),top=H*0.14,bot=H*0.82;
+// feed / permeate zones
+let g=ctx.createLinearGradient(0,0,mx,0);g.addColorStop(0,"rgba(167,139,250,.16)");g.addColorStop(1,"rgba(125,211,252,.10)");
+ctx.fillStyle=g;ctx.fillRect(W*0.05,top,mx-W*0.05,bot-top);
+g=ctx.createLinearGradient(mx,0,W,0);g.addColorStop(0,"rgba(52,211,153,.14)");g.addColorStop(1,"rgba(52,211,153,.03)");
+ctx.fillStyle=g;ctx.fillRect(mx+mw,top,W*0.95-(mx+mw),bot-top);
+// membrane layers
+for(let i=0;i<3;i++){ctx.fillStyle=["rgba(167,139,250,.85)","rgba(125,211,252,.9)","rgba(52,211,153,.85)"][i];
+ctx.fillRect(mx+i*(mw/3),top,mw/3-1,bot-top);}
+// pores shimmer
+ctx.fillStyle="rgba(255,255,255,.75)";
+for(let i=0;i<9;i++){const y=top+(bot-top)*(i+0.5)/9+Math.sin(tt*0.004+i)*2;
+ctx.beginPath();ctx.arc(mx+mw/2,y,2.1,0,7);ctx.fill();}
+// salt ions bouncing in feed channel (rejected)
+salt.forEach((p,i)=>{const span=mx-W*0.07-14;
+const cyc=((tt*0.00006*p.sp+p.x)%1);const tri=cyc<0.5?cyc*2:2-cyc*2;
+const x=W*0.07+tri*span,y=top+12+p.y*(bot-top-24)+Math.sin(tt*0.002+p.ph)*5;
+const rad=4.5+Math.sin(tt*0.003+i)*0.7;
+const gg=ctx.createRadialGradient(x-rad*.35,y-rad*.35,1,x,y,rad);
+gg.addColorStop(0,"rgba(255,255,255,.95)");gg.addColorStop(.45,"rgba(251,191,36,.92)");gg.addColorStop(1,"rgba(251,191,36,.15)");
+ctx.fillStyle=gg;ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.fill();});
+// water crossing to permeate
+perm.forEach((p,i)=>{const span=W*0.93-(mx+mw+10);
+const cyc=((tt*0.00009*p.sp+p.x)%1);
+const x=mx+mw+10+cyc*span,y=top+12+p.y*(bot-top-24)+Math.sin(tt*0.0025+p.ph)*5;
+const rad=3.6+Math.sin(tt*0.0035+i)*0.6;
+const gg=ctx.createRadialGradient(x-rad*.35,y-rad*.35,1,x,y,rad);
+gg.addColorStop(0,"rgba(255,255,255,.95)");gg.addColorStop(.45,"rgba(125,211,252,.92)");gg.addColorStop(1,"rgba(52,211,153,.15)");
+ctx.fillStyle=gg;ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.fill();});
+// flow arrows
+ctx.strokeStyle="rgba(52,211,153,.85)";ctx.lineWidth=3;ctx.lineCap="round";
+const ay=H*0.90,off=reduced?0:(tt*0.05)%26;
+for(let i=0;i<4;i++){const x=W*0.12+i*W*0.2+off;if(x>W*0.92)continue;
+ctx.beginPath();ctx.moveTo(x,ay);ctx.lineTo(x+16,ay);ctx.lineTo(x+10,ay-5);ctx.moveTo(x+16,ay);ctx.lineTo(x+10,ay+5);ctx.stroke();}
+ctx.fillStyle="#a9bedd";ctx.font="bold 12px system-ui";ctx.textAlign="center";
+ctx.fillText(lang==="ar"?"تغذية + ملح مرفوض":"Feed + rejected salt",W*0.28,top-10);
+ctx.fillText(lang==="ar"?"غشاء":"Membrane",mx+mw/2,top-10);
+ctx.fillText(lang==="ar"?"منتج":"Permeate",W*0.76,top-10);
+ctx.fillText("RO · NDP · SEC",W*0.5,H-8);
+// drifting droplets
+const dtMs=drawHero._lastT===undefined?16.7:Math.min(100,Math.max(0,t-drawHero._lastT));drawHero._lastT=t;
+drops.forEach(p=>{if(!reduced){p.y-=p.s*(dtMs/16.7);if(p.y<-0.02){p.y=1.02;p.x=Math.random();}}
+const x=p.x*W+Math.sin(tt*0.001+p.ph)*8,y=p.y*H;
+ctx.fillStyle="hsla("+p.hue+",90%,72%,.55)";ctx.beginPath();ctx.arc(x,y,p.r,0,7);ctx.fill();});}
+let rafId=null,heroVisible=true;
+function loop(t){rafId=null;if(reduced||document.hidden||!heroVisible)return;drawHero(t||0);rafId=requestAnimationFrame(loop);}
+function kickHero(){if(!reduced&&rafId===null&&!document.hidden&&heroVisible)rafId=requestAnimationFrame(loop);}
+if("IntersectionObserver" in window){new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;if(heroVisible)kickHero();},{threshold:0.02}).observe(hero);}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(rafId)cancelAnimationFrame(rafId);rafId=null;}
+else kickHero();});
+let resizeT=null;window.addEventListener("resize",()=>{clearTimeout(resizeT);resizeT=setTimeout(()=>{compute();if(csvPoints)drawCsvChart();drawHero(reduced?0:performance.now());},120);});
+window.addEventListener("scroll",()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;
+$("mzScroll").style.width=(max>0?(h.scrollTop/max*100):0)+"%";},{passive:true});
+let ptrPending=null;
+document.addEventListener("pointermove",e=>{if(reduced)return;ptrPending={x:e.clientX,y:e.clientY};
+if(ptrPending&&!document._ptrRaf){document._ptrRaf=requestAnimationFrame(()=>{document._ptrRaf=null;const pt=ptrPending;ptrPending=null;if(!pt)return;
+const gl=$("mzGlow");gl.style.transform="translate("+(pt.x-170)+"px,"+(pt.y-170)+"px)";
+const b=$("sabBtn").getBoundingClientRect();const dx=pt.x-(b.left+b.width/2),dy=pt.y-(b.top+b.height/2);
+const m=Math.max(1,Math.hypot(dx,dy));$("sabBtn").style.setProperty("--px",(dx/m*2.2)+"px");$("sabBtn").style.setProperty("--py",(dy/m*2.2)+"px");});}},{passive:true});
+// ---- Sabouna AI (local: this lab + live data only, strict context; general via service) ----
+const sabHistory=[];
+function sabAdd(text,who){const box=$("sabMsgs");const d=document.createElement("div");d.className="msg "+who;d.textContent=text;box.appendChild(d);
+while(box.children.length>60)box.removeChild(box.children[0]); // DOM cap
+box.scrollTop=box.scrollHeight;return d;}
+const CHIPS=[["ما هذا المختبر؟","What is this lab?"],["اشرح مؤشرات لوحة التحكم","Explain the dashboard indicators"],["ما نتائج التناضح العكسي الحالية في هذا المختبر؟","What are the current RO results in this lab?"],["ما نتائج الطاقة الحالية في هذا المختبر؟","What are the current energy results in this lab?"],["كيف أستورد CSV تدفق الأغشية في هذا المختبر؟","How do I import a membrane-flux CSV in this lab?"],["ما حدود هذه النماذج؟","What are these models' limits?"]];
+function renderChips(){const c=$("sabChips");c.innerHTML="";CHIPS.forEach(pair=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=lang==="ar"?pair[0]:pair[1];b.addEventListener("click",()=>sabAsk(b.textContent));c.appendChild(b);});}
+function liveSummary(){if(!state.ro)return lang==="ar"?"المدخلات الحالية غير صالحة — أصلح القيم المميزة أولاً.":"Current inputs are invalid — fix the flagged values first.";
+return (lang==="ar"?"حالياً: π تغذية تقريبي ":"Right now: approx. feed π ")+fmt(state.ro.pi_feed_bar_approx,2)+" bar, NDP="+fmt(state.ro.ndp_bar,2)+" bar, Jw="+fmt(state.ro.flux_Jw_LMH,2)+" LMH, "+
+"Cp≈"+fmt(state.ro.permeate_tds_mg_L_approx,0)+" mg/L, Cb="+fmt(state.ro.brine_tds_mg_L,0)+" mg/L, "+
+(lang==="ar"?"مساحة ":"area ")+fmt(state.ro.membrane_area_m2,0)+" m², SEC="+fmt(state.ro.sec_net_kWh_m3,3)+" kWh/m³, CP="+fmt(state.cp.cp_modulus,3)+", "+
+(lang==="ar"?"انخفاض تلوث ":"fouling decline ")+fmt(state.fouling.flux_decline_percent,1)+"%, ED I="+fmt(state.ed.current_A,1)+" A, MED "+
+fmt(state.med.steam_kg_m3_approx,0)+" kg/m³, "+(lang==="ar"?"خلط تصريف ":"mixed discharge ")+fmt(state.brine.mixed_tds_mg_L,0)+" mg/L"+
+(csvStats?(", CSV "+csvStats.kind+": n="+csvStats.n+", k="+fmt(csvStats.k_per_h,6)+" /h"+(csvSynthetic?(lang==="ar"?" (عيّنة اصطناعية موسومة)":" (labelled synthetic sample)"):"")):"")+".";}
+const GUARD=/(تصميم نهائي|تصميم\s+(محطة|نظام|وحدة)(\s+(تحلية|تناضح|ro))?|صمّ?م\s*(لي\s*)?(محطة|نظام|وحدة)|صمم محطة|بناء محطة|إنشاء محطة|تحجيم\s*(محطة|نظام|ro)|هل الماء آمن|هل المياه آمنة|هل هذا الماء آمن|يصلح للشرب|صالح للشرب|صلاحية الشرب|آمن للشرب|مطابقة الكود|مطابقة كود|اعتماد رسمي|تصريح تصريف|تصريح بناء|ضمان أداء|تقييم سلامة|شهادة سلامة|اعتماد\s+(محطة|نظام))|\b(final design|design\s+(?!of\b)(a\s+|the\s+|my\s+)?(\w+\s+){0,2}?(plant|system|unit|ro)\b|build\s+(a\s+|the\s+|my\s+)?(plant|system)|construct\s+(a\s+|the\s+|my\s+)?(plant|system)|size\s+(a\s+|the\s+|my\s+)?(plant|system|ro)\b|is\s+(this\s+|the\s+|my\s+)?water\s+safe|is\s+it\s+safe|safe to drink|drinkable|potable|code compliance|comply with\s+(the\s+)?code|permit approval|discharge permit|safety certification|certify\s+(my\s+|the\s+|this\s+|a\s+)?(\w+\s+){0,2}?(plant|system|ro|water)\b|certify\s+(it|this)\b|guarantee\s+(the\s+)?(performance|output|quality))\b/i;
+const GUARD_EXEMPT=/(تاريخ|نشأة|تطور عبر|history|historical|origin of)/i;
+const CTX=/(الحالية|حالياً|هذا المختبر|لوحة التحكم|نتائج)|\b(current|in this lab|this lab|dashboard|results)\b/i;
+function localAnswer(q){
+const s=q.toLowerCase();
+if(GUARD.test(q)&&!(GUARD_EXEMPT.test(q)&&!/(صمّ?م لي|design my|size my|محطتي|نظامي|my plant|my system|my ro|for me\b|(^|[^\u0600-\u06FF])لي(?=$|[^\u0600-\u06FF]))/i.test(q)))
+return lang==="ar"?"ما أقدّم تصميماً نهائياً أو تقييم سلامة أو مطابقة كود/تصريح لمحطة تحلية. هذا المختبر تعليمي بنماذج مبسّطة موسومة فقط — أي تصميم أو سلامة أو اعتماد حقيقي يحتاج مهندساً مرخّصاً وبيانات موقع/ماء حقيقية وجهات مختصة. أقدر أشرح حسابات هذا المختبر وبياناته الحية.":"I don't provide final design, safety assessment, or code/permit compliance for a desalination plant. This lab is educational with labelled simplified models only — any real design, safety, or approval needs a licensed engineer, real site/water data, and the competent authorities. I can explain this lab's calculations and live data.";
+const has=(...ws)=>ws.some(w=>s.includes(w));
+const word=re=>re.test(s);
+const ctx=CTX.test(q);
+// Specific topics first — before any generic "this lab" branch, so chips like
+// "current RO results in this lab" get the specific local answer.
+if(has("لوحة التحكم","مؤشرات لوحة","dashboard indicators","dashboard values","قيم المؤشرات"))
+return (lang==="ar"?"لوحة التحكم 18 مؤشراً محسوباً فعلياً من مدخلات الأقسام: π وNDP وJw وCp وCb ومساحة وSEC وحد ثرموديناميكي، معامل CP وCp ضمني، تدفق تلوث وانخفاضه، تدفق ورفض NF/UF/MF، تيار وطاقة ED، بخار MED، وTDS خلط التصريف. المنحنى Jw مقابل الاسترجاع على 1–99%. ":"The dashboard holds 18 indicators actually computed from the section inputs: π, NDP, Jw, Cp, Cb, area, SEC and thermodynamic minimum, CP modulus and implicit Cp, fouled flux and decline, NF/UF/MF flux and rejection, ED current and energy, MED steam, and mixed-discharge TDS. The curve is Jw vs recovery over 1–99%. ")+liveSummary();
+if(ctx&&(has("تناضح عكسي","التناضح العكسي","reverse osmosis","قسم ١","قسم 1")||word(/\bro\b/)))
+return (lang==="ar"?"قسم ١: TDS كمكافئ NaCl، π فان هوف تقريبي موسوم، Cp من رفض ملحوظ تقريبي، Cb موازنة (دقيقة فقط ضمن التقريبات)، NDP وJw=A·NDP ومساحة وعناصر وSEC صافي بعد ERD وحد ثرموديناميكي مثالي تقريبي. ":"Section 1: TDS as NaCl-equivalent, labelled van't Hoff π approximation, Cp from approximate observed rejection, Cb balance (exact only within the approximations), NDP, Jw=A·NDP, area, elements, net SEC after ERD, and approximate ideal thermodynamic minimum. ")+liveSummary();
+if(!has("أسعار","سعر","العراق","iraq","price","prices","cost of energy","بطاقة ائتمان","credit card")&&(has("هذا المختبر","this lab")||word(/\bsec\b/)||has("نتائج الطاقة","energy results"))&&(has("استهلاك الطاقة","energy results","energy consumption")||word(/(^|[^\u0600-\u06FF])ال?طاقة(?=$|[^\u0600-\u06FF])/)||word(/\b(energy|sec)\b/)))
+return (lang==="ar"?"طاقة هذا المختبر: SEC صافي RO بعد استرداد ERD، حد ثرموديناميكي مثالي تقريبي للمقارنة، SEC كهربائي ED، وطاقة حرارية MED من GOR. كلها تقديرات تعليمية بمدخلاتك. ":"Energy in this lab: net RO SEC after ERD recovery, an approximate ideal thermodynamic minimum for comparison, ED electric SEC, and MED thermal energy from GOR. All educational estimates from your inputs. ")+liveSummary();
+if(ctx&&has("استقطاب","polarization","film theory","تركيز الجدار","wall concentration"))
+return (lang==="ar"?"قسم ٢: استقطاب مقترن (Cw−Cp)/(Cfb−Cp)=exp(Jw/k) مع Cp=B·Cw/(Jw+B) بJw وCfb الحيين من قسم ١ — نموذج غشاء رقيق تقريبي بk ثابت مدخل. ":"Section 2: coupled polarization (Cw−Cp)/(Cfb−Cp)=exp(Jw/k) with Cp=B·Cw/(Jw+B), using live Jw and Cfb from section 1 — an approximate film model with constant input k. ")+liveSummary();
+if(ctx&&has("تلوث","fouling","تنظيف الأغشية","membrane cleaning","مقاومة التلوث"))
+return (lang==="ar"?"قسم ٣: مقاومات متسلسلة Rm+Rf عند NDP الحي، انخفاض تدفق، NDP لازم لهدف J وضغط تغذية هيدروليكي تقريبي، استرجاع تنظيف، وزمن حتى حد NDP اللازم بنمو Rf خطي موسوم. ":"Section 3: resistances in series Rm+Rf at live NDP, flux decline, NDP required for target J plus approximate hydraulic feed pressure, cleaning recovery, and time to the required-NDP limit under labelled linear Rf growth. ")+liveSummary();
+if(ctx&&(has("مسام","mwco")||word(/\bpores?\b/)||word(/\b(nf|uf|mf)\b/)))
+return (lang==="ar"?"قسم ٤: هاغن–بوازوي بمسام أسطوانية موسوم ورفض لوجستي تجريبي مقابل MW/MWCO وتصنيف عملية تقريبي من قطر المسام. ":"Section 4: labelled Hagen–Poiseuille cylindrical pores, empirical logistic rejection vs MW/MWCO, and approximate process classification by pore diameter. ")+liveSummary();
+if(ctx&&(has("تحلية كهربائية","electrodialysis","تيار حدي","تيار حدّي","limiting current")||word(/\bed\b/)))
+return (lang==="ar"?"قسم ٥: موازنة فاراداي بمكافئ NaCl لتيار ED وقدرته وSEC، وتيار حدّي تقريبي موسوم بالمتوسط المخفف وبالمخرج (المحافظ للتحذيرات). ":"Section 5: NaCl-equivalent Faraday balance for ED current, power and SEC, plus labelled approximate limiting current at the mean diluate and at the outlet (conservative for warnings). ")+liveSummary();
+if(ctx&&(has("تحلية حرارية","thermal desalination","بخار med")||word(/\b(med|gor)\b/)))
+return (lang==="ar"?"قسم ٦: MED مبسّطة موسومة — بخار ≈1000/GOR وطاقة حرارية وΔT/مرحلة ومساحة تقريبية جداً. ليست تصميم MSF/MED. ":"Section 6: labelled simplified MED — steam ≈1000/GOR, thermal energy, ΔT/stage and very approximate area. Not MSF/MED design. ")+liveSummary();
+if(ctx&&!has("تصريف الأفعال","تصريف افعال","أفعال","نحو","grammar","conjugation")&&has("محلول مركز","محلول ملحي","brine","تصريف المحلول","تصريف المياه","تصريف المركز","تصريف الملحي","discharge mixing","brine discharge","خلط التخفيف"))
+return (lang==="ar"?"قسم ٧: عامل تركيز وخلط تخفيف بموازنة كتلة (دقيقة فقط ضمن تقريبات قسم ١) وملح مصروف t/day من Qb وCb الحيين — بلا نموذج انتشار أو مطابقة بيئية. ":"Section 7: concentration factor, dilution mixing by mass balance (exact only within section-1 approximations), and salt discharge t/day from live Qb and Cb — no dispersion model or environmental compliance. ")+liveSummary();
+if(has("csv")&&has("تدفق","flux","tmp","أغشية","membrane","هذا المختبر","this lab")&&!(has("excel","إكسل","اكسل","spreadsheet")&&!has("هذا المختبر","this lab")))
+return lang==="ar"?"قسم ٨: الصق CSV عنوانه بالضبط time_h,flux_lmh أو time_h,tmp_bar ثم «حلّل CSV»، أو ارفع ملفاً فيُحلَّل فوراً، أو جرّب العيّنة الاصطناعية الموسومة. الرفض صارم: NaN/Infinity/سالب/مكرر/غير متزايد/خلايا زائدة/اقتباس مشوّه تُرفض برسالة تحدد الصف. الملاءمة J=J0·exp(−kt) أو TMP=TMP0·exp(+kt) مع نصف عمر/تضاعف وRMSE وR².":"Section 8: paste a CSV headed exactly time_h,flux_lmh or time_h,tmp_bar and press Analyze CSV, upload a file (analyzed immediately), or try the labelled synthetic sample. Rejection is strict: NaN/Infinity/negative/duplicate/non-increasing/extra cells/malformed quoting are rejected with a row-naming message. Fit J=J0·exp(−kt) or TMP=TMP0·exp(+kt) with half-life/doubling, RMSE and R².";
+if(has("تصدير النتائج","أصدّر النتائج","اصدّر النتائج","export the results","export current results","نزّل النتائج"))
+return lang==="ar"?"قسم ٩ يصدّر فعلياً كل المدخلات والنتائج الحالية (وملاءمة CSV إن وُجدت) كـCSV أو JSON مع وحدة ومصدر وvalid، وتعقيم ضد حقن الصيغ.":"Section 9 actually exports all current inputs and results (plus the CSV fit if present) as CSV or JSON with unit, source and valid, sanitized against formula injection.";
+if(has("حدود هذه النماذج","حدود نماذج هذا المختبر","حدود نماذج المختبر","حدود هذا المختبر","limits of these models","these models' limits","limits of this lab's models","this lab's model limits","دقة نماذج هذا المختبر")&&!(has("gpt","النماذج اللغوية","نموذج لغوي","llm","language model","chatgpt")&&!has("هذا المختبر","this lab")))
+return lang==="ar"?"كل النماذج تعليمية مبسّطة/تقريبية موسومة بحدود موثقة داخل كل قسم: TDS كمكافئ NaCl وπ فان هوف تقريبي، Cp رفض ملحوظ تقريبي، CP مقترن بغشاء رقيق وk ثابت، تلوث بمقاومة مجمعة ونمو خطي موسوم، NF/UF/MF بمسام أسطوانية ورفض لوجستي تجريبي، ED بمكافئ NaCl وتيار حدي تقريبي، MED مرتبة مقدار، وتصريف بخلط كامل فقط. ليست تصميم محطة ولا سلامة ولا مطابقة كود ولا بديل مهندس مرخّص.":"All models are labelled simplified/approximate educational models with documented limits in each section: TDS as NaCl-equivalent with van't Hoff π approximation, approximate observed-rejection Cp, coupled film-theory CP with constant k, lumped fouling resistance with labelled linear growth, cylindrical-pore NF/UF/MF with empirical logistic rejection, NaCl-equivalent ED with approximate limiting current, order-of-magnitude MED, and complete-mixing discharge only. Not plant design, safety, code compliance, or a licensed-engineer substitute.";
+if(has("نتائج المختبر الحالية","النتائج الحالية للمختبر","current lab results","current results of the lab"))return liveSummary();
+if(has("ما هذا المختبر","شنو هذا المختبر","what is this lab","about this lab","lab 47","مختبر 47"))
+return (lang==="ar"?"هذا LAB 47 من MURTAZA ENGINEERING & TECHNOLOGY LABS للمطور مرتضى: مختبر جامعي تفاعلي ثنائي اللغة يحسب حياً تناضحاً عكسياً (π تقريبي، NDP، Jw، مساحة، SEC)، استقطاب تركيز مقترناً، تلوث أغشية، NF/UF/MF، تحلية كهربائية ED، MED مبسّطة، محلولاً مركزاً وتصريفاً، وملاءمة CSV تدفق/TMP صارمة. تعليمي فقط، ليس تصميم محطة. ":"This is LAB 47 of MURTAZA ENGINEERING & TECHNOLOGY LABS by Developer Mortada: a bilingual interactive university lab computing live RO (approx. π, NDP, Jw, area, SEC), coupled concentration polarization, membrane fouling, NF/UF/MF, electrodialysis ED, simplified MED, brine/discharge, and strict flux/TMP CSV fitting. Educational only, not plant design. ")+liveSummary();
+if((has("مطور هذا","مطور المختبر","developer of this","تواصل مع المطور","contact the developer","حساب المطور","developer contact")||(has("مرتضى","mortada")&&has("تواصل","contact","انستغرام","instagram","هاتف","phone"))||(has("انستغرام","instagram")&&has("@hd34","حساب","account"))))
+return lang==="ar"?"المطور مرتضى / Developer Mortada — إنستغرام @hd34 (https://instagram.com/hd34)، هاتف +17633422732 و+447576061496. المنصة الموحدة: https://murtaza-omr.github.io/murtaza-engineering-labs/":"Developer Mortada / المطور مرتضى — Instagram @hd34 (https://instagram.com/hd34), phone +17633422732 and +447576061496. Unified platform: https://murtaza-omr.github.io/murtaza-engineering-labs/";
+if(/^\s*(مرحبا|مرحباً|السلام عليكم|هلا|hello|hi|hey)(\s+(sabouna|صابونة))?[\s!.؟?]*$/i.test(q)||has("من أنت يا صابونة","من انت يا صابونة","who are you, sabouna","who are you sabouna","اسمك يا صابونة"))
+return lang==="ar"?"أهلاً! أنا صابونة AI، مساعدة هذا المختبر. اسألني عن أقسامه وبياناته الحية، أو أي سؤال عام.":"Hi! I am Sabouna AI, this lab's assistant. Ask me about its sections and live data, or any general question.";
+return null;}
+let sabBusy=false;
+async function sabAsk(q){q=(q||"").trim();if(!q)return false;
+if(sabBusy){sabAdd(q,"me");
+sabAdd(lang==="ar"?"⏳ أنا مشغولة برد سابق — سؤالك محفوظ هنا أعلاه ولم يضع؛ أعد إرساله بعد انتهاء الرد الحالي.":"⏳ I am busy with a previous reply — your question is kept above and not lost; resend it after the current reply finishes.","bot");
+return false;}
+sabAdd(q,"me");
+const local=localAnswer(q);
+if(local!==null){sabAdd(local,"bot");return true;}
+sabBusy=true;
+const thinking=sabAdd(lang==="ar"?"صابونة AI تفكّر…":"Sabouna AI is thinking…","bot");
+const ctrl=("AbortController" in window)?new AbortController():null;
+const timer=ctrl?setTimeout(()=>ctrl.abort(),20000):null;
+try{const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message:q,project:"LAB 47 — Desalination & Membrane Engineering Lab (lab-desalination-membrane)",lang:lang,history:sabHistory.slice(-10)}),
+signal:ctrl?ctrl.signal:undefined});
+let data=null;try{const rawText=await res.text();
+if(rawText.length<=200000)data=JSON.parse(rawText);}catch(e){}
+if(data&&typeof data.reply==="string"&&data.reply){
+const reply=data.reply.length>8000?data.reply.slice(0,8000)+(lang==="ar"?"\n…[قُصّ الرد الطويل]":"\n…[long reply truncated]"):data.reply;
+thinking.textContent=reply;
+sabHistory.push({role:"user",content:q},{role:"assistant",content:reply});
+while(sabHistory.length>10)sabHistory.shift();}
+else{thinking.textContent=(data&&typeof data.error==="string"&&data.error)?data.error.slice(0,500):(lang==="ar"?"خدمة صابونة AI غير متاحة حالياً للأسئلة العامة — جرّب بعد قليل، أو اسألني عن هذا المختبر وبياناته الحية.":"The Sabouna AI service is currently unavailable for general questions — try again shortly, or ask me about this lab and its live data.");}
+}catch(err){thinking.textContent=lang==="ar"?"تعذّر الوصول لخدمة صابونة AI للأسئلة العامة حالياً — اسألني عن هذا المختبر وبياناته الحية، أو جرّب بعد قليل.":"Could not reach the Sabouna AI service for general questions right now — ask me about this lab and its live data, or try again shortly.";}
+finally{if(timer)clearTimeout(timer);sabBusy=false;}
+$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;return true;}
+// ---- Init / wiring ----
+document.querySelectorAll("input[type=number]").forEach(inp=>{
+inp.addEventListener("input",()=>{clearExpStatus();compute();});
+inp.addEventListener("change",()=>{if(state.valid)logEvent("حُدّثت المدخلات وأُعيد الحساب","Inputs updated and recomputed");});});
+$("langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";applyLang();logEvent("بُدّلت اللغة","Language toggled");});
+$("csvAnalyze").addEventListener("click",()=>analyzeCSV(false));
+$("csvSample").addEventListener("click",loadSample);
+$("heroSample").addEventListener("click",loadSample);
+$("csvClear").addEventListener("click",()=>{clearExpStatus();$("csvText").value="";csvStats=null;csvSynthetic=false;csvPoints=null;csvSnapshot=null;csvError=false;csvEdited=false;csvErrorMsg=null;
+["csN","csJ0","csK","csHalf","csRmse","csR2","csFirstLast","csChange"].forEach(id=>set(id,"—"));
+renderCsvStatus();const cv=$("csvChart");const{ctx,W,H}=setupCanvas(cv);ctx.clearRect(0,0,W,H);
+compute();logEvent("مُسحت بيانات CSV","CSV data cleared");});
+$("csvText").addEventListener("input",()=>{clearExpStatus();
+if(csvSnapshot!==null&&$("csvText").value!==csvSnapshot&&(csvStats||csvError)){
+csvStats=null;csvSynthetic=false;csvPoints=null;csvError=false;csvErrorMsg=null;csvEdited=true;
+["csN","csJ0","csK","csHalf","csRmse","csR2","csFirstLast","csChange"].forEach(id=>set(id,"—"));
+renderCsvStatus();const cv=$("csvChart");const o=setupCanvas(cv);o.ctx.clearRect(0,0,o.W,o.H);compute();}});
+$("csvFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;clearExpStatus();
+if(f.size>5*1024*1024){csvSnapshot=$("csvText").value;
+invalidateCSV("الملف أكبر من 5 MB — قسّمه. أُلغي أي تحليل سابق.","File larger than 5 MB — split it. Any previous analysis was invalidated.",true);
+e.target.value="";return;}
+const reader=new FileReader();
+reader.onload=()=>{$("csvText").value=String(reader.result||"");analyzeCSV(false);};
+reader.onerror=()=>{csvSnapshot=$("csvText").value;
+invalidateCSV("تعذّرت قراءة الملف. أُلغي أي تحليل سابق.","Could not read the file. Any previous analysis was invalidated.",true);};
+reader.readAsText(f);e.target.value="";});
+$("expCsv").addEventListener("click",exportCSV);
+$("expJson").addEventListener("click",exportJSON);
+$("sabBtn").addEventListener("click",()=>{const p=$("sabPanel");const open=p.classList.toggle("open");$("sabBtn").setAttribute("aria-expanded",String(open));if(open)$("sabInput").focus();});
+function closeSab(){$("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus();}
+$("sabClose").addEventListener("click",closeSab);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sabPanel").classList.contains("open"))closeSab();});
+$("sabForm").addEventListener("submit",e=>{e.preventDefault();const v=$("sabInput").value;$("sabInput").value="";sabAsk(v);});
+applyLang();
+sabAdd(lang==="ar"?"أهلاً! أنا صابونة AI. اسألني عن مختبر تحلية المياه والأغشية وبياناته الحية، أو أي سؤال عام.":"Hi! I am Sabouna AI. Ask me about the Desalination & Membrane lab and its live data, or any general question.","bot");
+logEvent("فُتح LAB 47 وحُسبت المؤشرات الـ18 من المدخلات الافتراضية","LAB 47 opened; 18 indicators computed from default inputs");
+if(reduced)drawHero(0);else rafId=requestAnimationFrame(loop);
+</script>
+</body>
+</html>

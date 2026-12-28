@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 47 — Desalination & Membrane Engineering Lab"
+abstract: "Interactive bilingual university lab: reverse osmosis with labelled van't Hoff osmotic pressure (NaCl-equivalent TDS), approximate observed-rejection permeate TDS, mass-balance brine TDS (exact only within those approximations), log-mean concentration, net driving pressure, water flux, membrane area/elements, pump and energy-recovery power, net specific energy, approximate ideal thermodynamic minimum and maximum osmotic recovery; coupled film-theory concentration polarization ((Cw-Cp)/(Cfb-Cp)=exp(Jw/k), Cp=B*Cw/(Jw+B)) with implicit permeate TDS from salt permeability; series-resistance membrane fouling with cleaning recovery, required NDP and approximate hydraulic feed pressure, and labelled linear-growth time to a required-NDP limit; Hagen-Poiseuille cylindrical-pore NF/UF/MF flux with empirical logistic MW/MWCO rejection; NaCl-equivalent electrodialysis Faraday current, power, SEC and labelled approximate limiting current at mean diluate and conservative outlet concentration; labelled simplified MED steam/GOR/thermal energy and very approximate area; brine dilution mixing by mass balance (exact only within section-1 approximations); strict flux/TMP CSV exponential fitting with a labelled synthetic sample; and CSV/JSON export with unit, source and valid. Educational simplified/approximate models only; not plant design, safety assessment, or code compliance."
+authors:
+  - name: "Mortada"
+    alias: "Developer Mortada / المطور مرتضى"
+version: "1.0.0"
+date-released: "2026-12-28"
+url: "https://murtaza-omr.github.io/lab-desalination-membrane/"
+repository-code: "https://github.com/Murtaza-omr/lab-desalination-membrane"
+license: MIT
+keywords:
+  - desalination
+  - reverse osmosis
+  - membrane engineering
+  - concentration polarization
+  - membrane fouling
+  - nanofiltration
+  - electrodialysis
+  - multi-effect distillation
+  - brine discharge
+  - MURTAZA ENGINEERING & TECHNOLOGY LABS
